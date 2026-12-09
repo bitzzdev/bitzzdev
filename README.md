@@ -13,7 +13,7 @@ I build software across web platforms, systems programming, and developer toolin
 [![Reddit](https://img.shields.io/badge/Reddit-u%2Fbitzzdev-161b22?style=flat-square&logo=reddit&logoColor=white)](https://www.reddit.com/user/bitzzdev/)
 [![LinkedIn](https://img.shields.io/badge/LinkedIn-Dev%20Borah-161b22?style=flat-square&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/bitzzdev/)
 [![X](https://img.shields.io/badge/X-@bitzzdev-161b22?style=flat-square&logo=x&logoColor=white)](https://x.com/bitzzdev)
-[![Instagram](https://img.shields.io/badge/Instagram-@bitz.dev-161b22?style=flat-square&logo=instagram&logoColor=white)](https://instagram.com/bitz.dev)
+[![Instagram](https://img.shields.io/badge/Instagram-@bitzzdev-161b22?style=flat-square&logo=instagram&logoColor=white)](https://instagram.com/bitzzdev)
 [![YouTube](https://img.shields.io/badge/YouTube-@bitzzzdev-161b22?style=flat-square&logo=youtube&logoColor=white)](https://www.youtube.com/@bitzzzdev)
 [![ORCID](https://img.shields.io/badge/ORCID-0009--0004--2013--2999-161b22?style=flat-square&logo=orcid&logoColor=white)](https://orcid.org/0009-0004-2013-2999)
 
@@ -165,7 +165,7 @@ For contract inquiries, open-source collaboration, or consulting:
 - Reddit: [reddit.com/user/bitzzdev](https://www.reddit.com/user/bitzzdev/)
 - LinkedIn: [linkedin.com/in/bitzzdev](https://www.linkedin.com/in/bitzzdev/)
 - X: [x.com/bitzzdev](https://x.com/bitzzdev)
-- Instagram: [instagram.com/bitz.dev](https://instagram.com/bitz.dev)
+- Instagram: [instagram.com/bitzzdev](https://instagram.com/bitzzdev)
 - YouTube: [youtube.com/@bitzzzdev](https://www.youtube.com/@bitzzzdev)
 - Email: bitzzdev@gmail.com
 - ORCID: [orcid.org/0009-0004-2013-2999](https://orcid.org/0009-0004-2013-2999)
