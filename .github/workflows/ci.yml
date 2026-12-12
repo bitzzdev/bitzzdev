@@ -69,8 +69,8 @@ jobs:
           fetch-depth: 0
       - name: Configure git
         run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git config user.name "bitzzzdev"
+          git config user.email "bitzzzdev@gmail.com"
       - name: Set up GitLab remote
         run: |
           git remote add gitlab "https://oauth2:${{ secrets.GITLAB_TOKEN }}@gitlab.com/bitzzdev/bitzzdev.git" 2>/dev/null || git remote set-url gitlab "https://oauth2:${{ secrets.GITLAB_TOKEN }}@gitlab.com/bitzzdev/bitzzdev.git"
@@ -90,11 +90,11 @@ jobs:
           fetch-depth: 0
       - name: Configure git
         run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git config user.name "bitzzzdev"
+          git config user.email "bitzzzdev@gmail.com"
       - name: Set up target GitHub remote
         run: |
-          git remote add github-dev "https://x-access-token:${{ secrets.GH_TOKEN }}@github.com/bitzzdev/bitzzdev.git" 2>/dev/null || git remote set-url github-dev "https://x-access-token:${{ secrets.GH_TOKEN }}@github.com/bitzzdev/bitzzdev.git"
+          git remote add github-dev "https://bitzzzdev:${{ secrets.GH_TOKEN }}@github.com/bitzzdev/bitzzdev.git" 2>/dev/null || git remote set-url github-dev "https://bitzzzdev:${{ secrets.GH_TOKEN }}@github.com/bitzzdev/bitzzdev.git"
       - name: Push dev branch and missing refs to target GitHub
         run: |
           git fetch origin
