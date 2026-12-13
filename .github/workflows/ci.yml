@@ -99,7 +99,7 @@ jobs:
         run: |
           git fetch origin
           git checkout -B dev origin/dev
-          git push github-dev dev
+          git push --force github-dev dev
           # Push any branches that exist on origin but not on the target
           for branch in $(git branch -r | grep 'origin/' | grep -v 'origin/HEAD' | sed 's/origin\///'); do
             if ! git ls-remote --heads github-dev "$branch" | grep -q "$branch"; then
