@@ -34,7 +34,7 @@ export default function LicensePage() {
 
       <main>
         <section className="am-section license-page" aria-labelledby="license-heading">
-          <div className="am-inner">
+          <div className="am-inner" style={{ paddingBottom: "var(--side-pad)" }}>
             <article className="writing-article" style={{ paddingBottom: "var(--side-pad)" }}>
               <header className="writing-header">
                 <span className="writing-category">/LICENSE</span>
