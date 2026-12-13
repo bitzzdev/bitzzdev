@@ -34,8 +34,8 @@ export default function LicensePage() {
 
       <main>
         <section className="am-section license-page" aria-labelledby="license-heading">
-          <div className="am-inner" style={{ paddingBottom: "var(--side-pad)" }}>
-            <article className="writing-article" style={{ paddingBottom: "var(--side-pad)" }}>
+          <div className="am-inner">
+            <article className="writing-article" style={{ padding: "0 var(--side-pad)" }}>
               <header className="writing-header">
                 <span className="writing-category">/LICENSE</span>
                 <h1 className="writing-title" id="license-heading">
@@ -308,7 +308,7 @@ export default function LicensePage() {
           </div>
         </section>
 
-        <p className="am-section-link" style={{ textAlign: "center", marginBottom: "4rem" }}>
+        <p className="am-section-link" style={{ textAlign: "center", marginBottom: "6rem" }}>
           <Link href="/">Return to homepage &rarr;</Link>
         </p>
       </main>
