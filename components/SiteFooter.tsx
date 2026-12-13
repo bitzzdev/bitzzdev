@@ -23,6 +23,7 @@ export default function SiteFooter() {
           <a href="https://orcid.org/0009-0004-2013-2999" target="_blank" rel="noreferrer">ORCID</a>
           <a href="mailto:bitzzdev@gmail.com">Email</a>
           <a href="https://instagram.com/bitzzdev" target="_blank" rel="noreferrer">Instagram</a>
+          <a href="https://www.threads.com/@bitzzdev" target="_blank" rel="noreferrer">Threads</a>
           <Link href="/#top">Top &uarr;</Link>
         </div>
       </div>
