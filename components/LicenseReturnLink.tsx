@@ -7,6 +7,7 @@ export default function LicenseReturnLink() {
       style={{
         textAlign: "center",
         padding: "0 var(--text-inset)",
+        margin: "0",
         marginBottom: "var(--side-pad)",
       }}
     >
