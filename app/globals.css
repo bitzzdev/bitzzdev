@@ -785,6 +785,12 @@ body {
   max-width: var(--max-w);
 }
 
+@media (max-width: 640px) {
+  .dossier-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
 .dossier-grid > .inner {
   max-width: var(--content-w);
   margin: 0 auto;
@@ -797,6 +803,14 @@ body {
   display: flex;
   flex-direction: column;
   gap: 4px;
+}
+
+.dossier-item .dossier-val a,
+.dossier-item .dossier-val span,
+.dossier-item .dossier-val {
+  overflow-wrap: break-word;
+  word-break: break-word;
+  min-width: 0;
 }
 
 .dossier-label {

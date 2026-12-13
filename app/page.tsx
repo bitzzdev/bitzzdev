@@ -297,6 +297,12 @@ export default async function Home() {
                   </span>
                 </div>
                 <div className="dossier-item">
+                  <span className="dossier-label">Threads</span>
+                  <span className="dossier-val">
+                    <a href="https://www.threads.com/@bitzzdev" target="_blank" rel="noreferrer">@bitzzdev</a>
+                  </span>
+                </div>
+                <div className="dossier-item">
                   <span className="dossier-label">Canonical Web</span>
                   <span className="dossier-val">
                     <a href="https://bitz.is-a.dev">bitz.is-a.dev</a>
