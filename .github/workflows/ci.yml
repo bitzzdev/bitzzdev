@@ -79,36 +79,3 @@ jobs:
           git fetch origin
           git checkout -B dev origin/dev
           git push gitlab dev
-
-  sync-github-dev:
-    needs: build
-    if: github.ref == 'refs/heads/dev' && github.event_name == 'push'
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          fetch-depth: 0
-      - name: Configure git
-        run: |
-          git config user.name "bitzzzdev"
-          git config user.email "bitzzzdev@gmail.com"
-      - name: Set up target GitHub remote
-        run: |
-          git remote add github-dev "https://bitzzzdev:${{ secrets.GH_TOKEN }}@github.com/bitzzdev/bitzzdev.git" 2>/dev/null || git remote set-url github-dev "https://bitzzzdev:${{ secrets.GH_TOKEN }}@github.com/bitzzdev/bitzzdev.git"
-      - name: Push dev branch and missing refs to target GitHub
-        run: |
-          git fetch origin
-          git checkout -B dev origin/dev
-          git push --force github-dev dev
-          # Push any branches that exist on origin but not on the target
-          for branch in $(git branch -r | grep 'origin/' | grep -v 'origin/HEAD' | sed 's/origin\///'); do
-            if ! git ls-remote --heads github-dev "$branch" | grep -q "$branch"; then
-              git push github-dev "origin/$branch:$branch"
-            fi
-          done
-          # Push any tags that exist locally but not on the target
-          for tag in $(git tag); do
-            if ! git ls-remote --tags github-dev "$tag" | grep -q "$tag"; then
-              git push github-dev "$tag"
-            fi
-          done

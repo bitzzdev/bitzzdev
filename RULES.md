@@ -9,5 +9,3 @@
 - DNS deployment (`devdns.vercel.app`) is the staging target for the `dns` branch; portfolio production (`bitz.is-a.dev`) is separate.
 
 - CI sync: `.github/workflows/ci.yml` job `sync-gitlab-dev` pushes the `dev` branch to GitLab (`bitzzdev/bitzzdev`) after the GitHub `build` job passes on a `dev` push, using the `GITLAB_TOKEN` repository secret. Add `GITLAB_TOKEN` in GitHub repo Settings > Secrets and variables > Actions before this job can push.
-
-- GitHub mirror sync: `.github/workflows/ci.yml` job `sync-github-dev` pushes the `dev` branch (plus any branches/tags not already on the target) to `github.com/bitzzdev/bitzzdev` after the GitHub `build` job passes on a `dev` push, using the `GH_TOKEN` repository secret. Add `GH_TOKEN` in GitHub repo Settings > Secrets and variables > Actions before this job can push. Production (`ascii`) branch is NOT auto-pushed — prod promotion requires explicit authorization.
