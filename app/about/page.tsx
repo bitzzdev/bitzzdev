@@ -197,6 +197,12 @@ export default async function AboutPage() {
                       </span>
                     </div>
                     <div className="dossier-item">
+                      <span className="dossier-label">Modrinth</span>
+                      <span className="dossier-val">
+                        <a href="https://modrinth.com/user/bitzzdev" target="_blank" rel="noreferrer">bitzzdev</a>
+                      </span>
+                    </div>
+                    <div className="dossier-item">
                       <span className="dossier-label">Ko-fi</span>
                       <span className="dossier-val">
                         <a href="https://ko-fi.com/bitzzdev" target="_blank" rel="noreferrer">bitzzdev</a>
