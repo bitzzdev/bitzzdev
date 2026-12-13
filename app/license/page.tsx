@@ -1,7 +1,8 @@
 import { Metadata } from "next";
-import Link from "next/link";
 import SiteHeader from "@/components/SiteHeader";
 import SiteFooter from "@/components/SiteFooter";
+import LicenseHeader from "@/components/LicenseHeader";
+import LicenseReturnLink from "@/components/LicenseReturnLink";
 
 export const metadata: Metadata = {
   title: "Dev Personal & Commercial License (DPCL-1.0) | bitz.dev",
@@ -35,16 +36,12 @@ export default function LicensePage() {
       <main>
         <section className="am-section license-page" aria-labelledby="license-heading">
           <div className="am-inner">
-            <article className="writing-article" style={{ padding: "0 var(--text-inset)" }}>
-              <header className="writing-header">
-                <span className="writing-category">/LICENSE</span>
-                <h1 className="writing-title" id="license-heading">
-                  Dev Personal &amp; Commercial License
-                </h1>
-                <p className="writing-desc">
-                  Version 1.0 &middot; Effective date: December 7, 2026
-                </p>
-              </header>
+            <article className="writing-article">
+              <LicenseHeader
+                category="/LICENSE"
+                title="Dev Personal &amp; Commercial License"
+                version="Version 1.0 &middot; Effective date: December 7, 2026"
+              />
 
               <div className="writing-content" style={{ overflowWrap: "break-word" }}>
                 <p>
@@ -64,9 +61,7 @@ export default function LicensePage() {
                 </p>
 
                 <h2>1. Definitions</h2>
-                <p>
-                  For the purposes of this license:
-                </p>
+                <p>For the purposes of this license:</p>
                 <ul>
                   <li>
                     <strong>Software:</strong> The original software, source code, binaries,
@@ -120,17 +115,14 @@ export default function LicensePage() {
                   Licensees may publish, distribute, fork, adapt, and maintain modified versions,
                   provided that:
                 </p>
-                <ol>
+                <ul>
                   <li>The original copyright and license notices are preserved.</li>
                   <li>A copy of DPCL-1.0 accompanies every redistribution.</li>
                   <li>Modified versions clearly document significant modifications.</li>
                   <li>Original authorship is not misrepresented.</li>
                   <li>The original project is appropriately credited in accompanying documentation.</li>
-                  <li>
-                    Redistribution does not remove or circumvent the commercial licensing
-                    restrictions.
-                  </li>
-                </ol>
+                  <li>Redistribution does not remove or circumvent the commercial licensing restrictions.</li>
+                </ul>
                 <p>
                   Modified versions may be distributed under additional terms for independently
                   created contributions, but those terms must not remove or weaken the obligations
@@ -142,26 +134,23 @@ export default function LicensePage() {
                   Every public redistribution of the original Software or a modified version must
                   include appropriate attribution in its accompanying documentation.
                 </p>
-                <p><strong>Required attribution:</strong></p>
                 <p>
-                  Originally developed by Dev Borah (bitz.dev).
+                  Required attribution:
                 </p>
                 <p>
+                  Originally developed by Dev Borah (bitz.dev).<br />
                   Official website: <a href="https://bitz.is-a.dev/" target="_blank" rel="noreferrer">
                     https://bitz.is-a.dev/
                   </a>
                 </p>
-                <p><strong>Attribution requirements:</strong></p>
+                <p>
+                  Attribution requirements:
+                </p>
                 <ul>
                   <li>Preserve the original copyright notice.</li>
-                  <li>
-                    Include the original author and project attribution in the README or equivalent
-                    documentation.
-                  </li>
+                  <li>Include the original author and project attribution in the README or equivalent documentation.</li>
                   <li>Include the applicable DPCL-1.0 license text.</li>
-                  <li>
-                    Identify significant modifications and their authors where applicable.
-                  </li>
+                  <li>Identify significant modifications and their authors where applicable.</li>
                   <li>Do not claim original authorship of the underlying Software.</li>
                 </ul>
                 <p>
@@ -179,25 +168,12 @@ export default function LicensePage() {
                 </p>
                 <ul>
                   <li>Use within commercial organizations or business operations.</li>
-                  <li>
-                    Internal business deployment, including employee or enterprise usage.
-                  </li>
-                  <li>
-                    Integration into commercial applications or products.
-                  </li>
-                  <li>
-                    Incorporation into paid services or SaaS platforms.
-                  </li>
-                  <li>
-                    Use in revenue-generating infrastructure or services.
-                  </li>
-                  <li>
-                    Selling, sublicensing, or commercially distributing the Software or modified
-                    versions.
-                  </li>
-                  <li>
-                    Providing paid functionality or services that depend on the Software.
-                  </li>
+                  <li>Internal business deployment, including employee or enterprise usage.</li>
+                  <li>Integration into commercial applications or products.</li>
+                  <li>Incorporation into paid services or SaaS platforms.</li>
+                  <li>Use in revenue-generating infrastructure or services.</li>
+                  <li>Selling, sublicensing, or commercially distributing the Software or modified versions.</li>
+                  <li>Providing paid functionality or services that depend on the Software.</li>
                 </ul>
                 <p>
                   A commercial license must be obtained before commencing Commercial Use.
@@ -205,8 +181,6 @@ export default function LicensePage() {
                 <p>
                   Commercial licensing may be subject to separate pricing, duration, usage limits,
                   deployment rights, redistribution permissions, and contractual conditions.
-                </p>
-                <p>
                   Possession of a free personal license does not grant commercial rights.
                 </p>
 
@@ -305,10 +279,7 @@ export default function LicensePage() {
                 </p>
               </div>
             </article>
-
-            <p className="am-section-link" style={{ textAlign: "center", marginBottom: "var(--side-pad)" }}>
-              <Link href="/">Return to homepage &rarr;</Link>
-            </p>
+            <LicenseReturnLink />
           </div>
         </section>
       </main>

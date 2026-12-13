@@ -1,7 +1,8 @@
 import { Metadata } from "next";
-import Link from "next/link";
 import SiteHeader from "@/components/SiteHeader";
 import SiteFooter from "@/components/SiteFooter";
+import LicenseHeader from "@/components/LicenseHeader";
+import LicenseReturnLink from "@/components/LicenseReturnLink";
 
 export const metadata: Metadata = {
   title: "Dev Personal Public License (DPPL-1.0) | bitz.dev",
@@ -35,16 +36,12 @@ export default function LicensePublicPage() {
       <main>
         <section className="am-section license-page" aria-labelledby="licenselp-heading">
           <div className="am-inner">
-            <article className="writing-article" style={{ padding: "0 var(--text-inset)" }}>
-              <header className="writing-header">
-                <span className="writing-category">/LICENPUBLIC</span>
-                <h1 className="writing-title" id="licenselp-heading">
-                  Dev Personal Public License
-                </h1>
-                <p className="writing-desc">
-                  Version 1.0 &middot; Effective date: December 13, 2026
-                </p>
-              </header>
+            <article className="writing-article">
+              <LicenseHeader
+                category="/LICENPUBLIC"
+                title="Dev Personal Public License"
+                version="Version 1.0 &middot; Effective date: December 13, 2026"
+              />
 
               <div className="writing-content" style={{ overflowWrap: "break-word" }}>
                 <p>
@@ -148,7 +145,9 @@ export default function LicensePublicPage() {
                 </p>
                 <p>
                   Originally developed by Dev Borah (bitz.dev).<br />
-                  Official website: <a href="https://bitz.is-a.dev/" target="_blank" rel="noreferrer">https://bitz.is-a.dev/</a>
+                  Official website: <a href="https://bitz.is-a.dev/" target="_blank" rel="noreferrer">
+                    https://bitz.is-a.dev/
+                  </a>
                 </p>
                 <p>
                   Attribution in a graphical user interface, application splash screen, or runtime
@@ -163,7 +162,9 @@ export default function LicensePublicPage() {
                 </p>
                 <p>
                   Originally developed by Dev Borah (bitz.dev).<br />
-                  Official website: <a href="https://bitz.is-a.dev/" target="_blank" rel="noreferrer">https://bitz.is-a.dev/</a>
+                  Official website: <a href="https://bitz.is-a.dev/" target="_blank" rel="noreferrer">
+                    https://bitz.is-a.dev/
+                  </a>
                 </p>
                 <p>
                   This credit applies to any public repository that incorporates, forks, or
@@ -276,10 +277,7 @@ export default function LicensePublicPage() {
                 </p>
               </div>
             </article>
-
-            <p className="am-section-link" style={{ textAlign: "center", marginBottom: "var(--side-pad)" }}>
-              <Link href="/">Return to homepage &rarr;</Link>
-            </p>
+            <LicenseReturnLink />
           </div>
         </section>
       </main>
