@@ -2,6 +2,7 @@ import { Metadata } from 'next';
 import Link from 'next/link';
 import SiteHeader from '@/components/SiteHeader';
 import SiteFooter from '@/components/SiteFooter';
+import AboutHalftoneImage from '@/components/AboutHalftoneImage';
 import JsonLd from '@/components/JsonLd';
 import { getWritingPosts } from '@/lib/content';
 
@@ -155,8 +156,12 @@ export default async function AboutPage() {
               </div>
 
               <div>
-                <div className="dossier-wrap">
-                  <p className="dossier-lead">
+                <AboutHalftoneImage />
+              </div>
+            </div>
+
+            <div className="dossier-wrap">
+              <p className="dossier-lead">
                     <strong>Dev Borah</strong> (legal identity: <em>Bitupan Borah</em>) is a software developer and open-source creator from Lakhimpur, Assam, India. Dedicated to low-latency web platforms, Linux tooling, and systems programming.
                   </p>
 
@@ -253,8 +258,6 @@ export default async function AboutPage() {
                     </div>
                   </div>
                 </div>
-              </div>
-            </div>
           </div>
         </section>
 
