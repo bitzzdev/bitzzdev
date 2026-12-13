@@ -94,6 +94,7 @@ export default async function AboutPage() {
           'https://orcid.org/0009-0004-2013-2999',
           'https://instagram.com/bitzzdev',
           'https://www.youtube.com/@bitzzzdev',
+          'https://www.threads.com/@bitzzdev',
         ],
       },
       {
@@ -224,6 +225,12 @@ export default async function AboutPage() {
                       <span className="dossier-label">Instagram</span>
                       <span className="dossier-val">
                         <a href="https://instagram.com/bitzzdev" target="_blank" rel="noreferrer">@bitzzdev</a>
+                      </span>
+                    </div>
+                    <div className="dossier-item">
+                      <span className="dossier-label">Threads</span>
+                      <span className="dossier-val">
+                        <a href="https://www.threads.com/@bitzzdev" target="_blank" rel="noreferrer">@bitzzdev</a>
                       </span>
                     </div>
                     <div className="dossier-item">
