@@ -35,7 +35,7 @@ export default function LicensePublicPage() {
       <main>
         <section className="am-section license-page" aria-labelledby="licenselp-heading">
           <div className="am-inner">
-            <article className="writing-article" style={{ padding: "0 var(--side-pad) var(--side-pad)" }}>
+            <article className="writing-article">
               <header className="writing-header">
                 <span className="writing-category">/LICENPUBLIC</span>
                 <h1 className="writing-title" id="licenselp-heading">
@@ -46,7 +46,7 @@ export default function LicensePublicPage() {
                 </p>
               </header>
 
-              <div className="writing-content" style={{ overflowWrap: "break-word", padding: "0 var(--side-pad)" }}>
+              <div className="writing-content" style={{ overflowWrap: "break-word" }}>
                 <p>
                   <strong>Copyright (c) 2026 Dev Borah (Bitupan Borah).</strong> All rights reserved.
                 </p>
