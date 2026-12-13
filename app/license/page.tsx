@@ -46,7 +46,7 @@ export default function LicensePage() {
                 </p>
               </header>
 
-              <div className="writing-content" style={{ overflowWrap: "break-word" }}>
+              <div className="writing-content" style={{ overflowWrap: "break-word", padding: "0 var(--side-pad)" }}>
                 <p>
                   <strong>Copyright (c) 2026 Dev Borah (Bitupan Borah).</strong> All rights reserved.
                 </p>
