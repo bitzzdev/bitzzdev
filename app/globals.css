@@ -2908,6 +2908,7 @@ body {
   font-size: 16px;
   line-height: 1.8;
   color: var(--text);
+  padding: 0 var(--text-inset);
 }
 
 .writing-content h1,
