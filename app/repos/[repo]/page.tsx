@@ -97,7 +97,14 @@ export default async function RepoDetailPage({ params, searchParams }: PageParam
 
   const source = repo.source;
   const otherSource: GitSource = source === "github" ? "gitlab" : "github";
-  const ref = safeRef(sp.ref ?? "", repo.defaultBranch);
+  // Preview our own README from the release being reviewed, not the live site.
+  const preview = process.env.VERCEL_GIT_COMMIT_REF;
+  const initialBranch =
+    repo.name.toLowerCase() === "bitzzdev" &&
+    (preview === "dev" || preview === "pre-prod")
+      ? preview
+      : repo.defaultBranch;
+  const ref = safeRef(sp.ref ?? "", initialBranch);
   const tab: Tab = (["overview", "files", "file", "commits", "branches"] as const).includes(
     sp.tab as Tab
   )
