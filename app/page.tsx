@@ -9,6 +9,8 @@ import CpuAsciiArt from "@/components/CpuAsciiArt";
 import AboutHalftoneImage from "@/components/AboutHalftoneImage";
 import GalleryImage from "@/components/GalleryImage";
 import MinimalSkillsList from "@/components/MinimalSkillsList";
+import { ContributionGraph } from "@/components/devgraph/ContributionGraph";
+import { getContributionGraphData } from "@/lib/contributions";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
@@ -54,6 +56,7 @@ export default async function Home() {
   const repos = await getPublicRepos();
   const galleryImages = await getGalleryImages();
   const writingPosts = await getWritingPosts(true);
+  const contributionData = await getContributionGraphData();
 
   return (
     <>
@@ -323,6 +326,7 @@ export default async function Home() {
               </div>
 
               <MinimalSkillsList />
+              <ContributionGraph data={contributionData} />
             </div>
           </div>
         </section>
