@@ -358,7 +358,7 @@ export function TreeSelect({
           </div>
         ) : (
           rows.map((row) => {
-            const isFolder = row.item.children && row.item.children.length > 0;
+            const isFolder = !!(row.item.children && row.item.children.length > 0);
             const selected = isSelected(row.item.value);
             const disabledItem = !!row.item.disabled || disabled;
             return (
