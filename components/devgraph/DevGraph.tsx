@@ -513,12 +513,13 @@ export default function DevGraph({
       key={key}
       controlId={key}
       label={pickerLabels[key] ?? label}
-      children={children}
       visible={visible}
       collapsed={controlCollapsed}
       setCollapsed={(p, v) => setControlCollapsed((c) => ({ ...c, [p]: v }))}
       width={width}
-    />
+    >
+      {children}
+    </Control>
   );
 
   const last = Date.parse(props.data.at(-1)?.date ?? "");

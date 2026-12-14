@@ -165,6 +165,7 @@ export function TreeSelect({
 
   const selectItem = useCallback(
     (itemValue: string) => {
+      highlight(undefined);
       onChange(itemValue);
       setFocused(false);
       setQuery("");
@@ -173,7 +174,7 @@ export function TreeSelect({
   );
 
   const isSelected = (itemValue: string) => itemValue === value;
-  const isCollapsed = (path: string) => !!collapsed[path];
+  const isCollapsed = useCallback((path: string) => !!collapsed[path], [collapsed]);
 
   const handleKeyDown = useCallback(
     (e: React.KeyboardEvent) => {
@@ -240,8 +241,8 @@ export function TreeSelect({
   );
 
   const activePath = preview ?? rows.find((r) => r.item.value === value)?.path;
+  const selectedIndex = rows.findIndex((r) => r.item.value === value);
   useEffect(() => {
-    highlight(undefined);
     activeIndexRef.current = -1;
     const list = listRef.current;
     const selected = list?.querySelector('[aria-selected="true"]');
@@ -252,9 +253,9 @@ export function TreeSelect({
     }
     list.scrollTop = Math.max(
       0,
-      (rows.findIndex((r) => r.item.value === value) - 1) * ROW,
+      (selectedIndex - 1) * ROW,
     );
-  }, [value, query]);
+  }, [value, query, selectedIndex]);
   const handleFocus = () => setFocused(true);
   const handleBlur = () => setFocused(false);
 
@@ -291,6 +292,7 @@ export function TreeSelect({
             value={query}
             onChange={(e) => {
               activeIndexRef.current = -1;
+              highlight(undefined);
               setQuery(e.target.value);
             }}
             onFocus={handleFocus}
@@ -319,7 +321,7 @@ export function TreeSelect({
             <button
               type="button"
               aria-label="Clear search"
-              onClick={() => setQuery("")}
+              onClick={() => { highlight(undefined); setQuery(""); }}
               style={{
                 position: "absolute",
                 right: 8,
