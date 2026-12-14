@@ -233,7 +233,7 @@ export function TreeSelect({
 
   const activePath = preview ?? rows.find((r) => r.item.value === value)?.path;
   useEffect(() => {
-    highlight(undefined);
+    setTimeout(() => highlight(undefined), 0);
     activeIndexRef.current = -1;
     const list = listRef.current;
     const selected = list?.querySelector('[aria-selected="true"]');
