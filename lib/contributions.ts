@@ -27,18 +27,11 @@ interface ContributionDay {
 
 const dayMs = 86400000;
 
-function weekly(days: ContributionDay[], archived: boolean) {
-  const data = [];
-  // Keep the newest week complete, leaving the partial bucket at the start.
-  for (let end = days.length; end > 0; end -= 7) {
-    const week = days.slice(Math.max(0, end - 7), end);
-    data.push({
-      startDate: week[0].date,
-      date: week[week.length - 1].date,
-      value: week.reduce((sum, day) => sum + day.contributionCount, 0),
-    });
-  }
-  return { data: data.reverse(), archived };
+function daily(days: ContributionDay[], archived: boolean) {
+  return {
+    data: days.map(({ date, contributionCount }) => ({ date, value: contributionCount })),
+    archived,
+  };
 }
 
 export async function getContributionGraphData() {
@@ -81,12 +74,12 @@ export async function getContributionGraphData() {
             day.contributionCount >= 0,
         )
       )
-        return weekly(days, false);
+        return daily(days, false);
     } catch {
       // Keep the verified public snapshot available during API outages.
     }
   }
-  return weekly(
+  return daily(
     Object.entries(snapshot).map(([date, contributionCount]) => ({
       date,
       contributionCount,
