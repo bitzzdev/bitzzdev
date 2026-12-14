@@ -111,3 +111,30 @@ test('the annual Wave uses 53 weekly buckets and preserves the public snapshot t
   assert.equal(wave.match(/C/g)?.length, 52);
   assert.doesNotMatch(wave, /NaN|Infinity/);
 });
+
+test('the homepage identifies one local profile and links its social accounts', async () => {
+  const html = await page('/');
+  assert.ok(html.includes('<title>Dev Borah (Bitupan Borah) | Software Developer in Assam</title>'));
+  assert.equal(html.match(/<h1\b/g)?.length, 1);
+  assert.match(html, /rel="canonical" href="https:\/\/bitz\.is-a\.dev\/?"/);
+  const nodes = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)]
+    .flatMap((match) => JSON.parse(match[1])['@graph'] ?? []);
+  const person = nodes.find((node) => node['@type'] === 'Person');
+  const profile = nodes.find((node) => node['@type'] === 'ProfilePage');
+  assert.equal(profile.mainEntity['@id'], person['@id']);
+  assert.equal(person.address.addressRegion, 'Assam');
+  assert.ok(person.alternateName.includes('Bitupan Borah'));
+  assert.equal(person.sameAs.length, 12);
+  for (const url of person.sameAs) assert.ok(html.includes(`href="${url}"`), url);
+  const gallery = await page('/gallery');
+  assert.doesNotMatch(gallery, /"@type":"ProfilePage"/);
+  assert.ok(gallery.includes('<title>Gallery | Dev Borah</title>'));
+});
+
+test('robots and the sitemap expose canonical pages and actual image assets', async () => {
+  assert.ok((await page('/robots.txt')).includes('https://bitz.is-a.dev/sitemap.xml'));
+  const xml = await page('/sitemap.xml');
+  assert.ok(xml.includes('<loc>https://bitz.is-a.dev/</loc>'));
+  assert.ok(xml.includes('<loc>https://bitz.is-a.dev/gallery/test-0.jpg</loc>'));
+  assert.ok(xml.includes(`<image:loc>${original}</image:loc>`));
+});

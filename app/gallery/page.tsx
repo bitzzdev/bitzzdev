@@ -8,7 +8,7 @@ import { getGalleryImages, getGalleryCategories, dnsUrl } from '@/lib/content';
 const galleryDescription = 'Photos, screenshots, and diagrams from my projects and experiments.';
 
 export const metadata: Metadata = {
-  title: 'Gallery | Dev Borah',
+  title: 'Gallery',
   description: galleryDescription,
   alternates: { canonical: 'https://bitz.is-a.dev/gallery' },
   keywords: [

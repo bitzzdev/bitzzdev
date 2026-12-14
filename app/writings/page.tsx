@@ -6,7 +6,7 @@ import JsonLd from '@/components/JsonLd';
 import { getWritingPosts, getWritingCategories } from '@/lib/content';
 
 export const metadata: Metadata = {
-  title: 'Writings | Dev Borah',
+  title: 'Writings',
   description: 'Technical writings, project postmortems, engineering notes, and thoughts on software development.',
   alternates: { canonical: 'https://bitz.is-a.dev/writings' },
   openGraph: {

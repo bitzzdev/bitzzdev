@@ -13,10 +13,251 @@ import { ContributionGraph } from "@/components/devgraph/ContributionGraph";
 import { getContributionGraphData } from "@/lib/contributions";
 import type { Metadata } from "next";
 
+import JsonLd from "@/components/JsonLd";
+
+const CANONICAL_URL = "https://bitz.is-a.dev";
+const PORTRAIT_URL = "https://ipfhkjeedqyo2rxr.public.blob.vercel-storage.com/me.jpg";
+const homeTitle = "Dev Borah (Bitupan Borah) | Software Developer in Assam";
+const homeDescription = "Explore open-source projects, Linux tools and writing by Dev Borah (Bitupan Borah), a software developer from Lakhimpur, Assam, India.";
+
+// Structured Data (JSON-LD) graph conforming to Schema.org standards
+const personJsonLd = {
+  "@type": "Person",
+  "@id": `${CANONICAL_URL}/#person`,
+  "name": "Dev Borah",
+  "givenName": "Dev",
+  "familyName": "Borah",
+  "alternateName": [
+    "Bitupan Borah",
+    "Bitz",
+    "bitz.dev",
+    "bitzzdev",
+    "bitzzzdev"
+  ],
+  "birthDate": "2008-08-25",
+  "gender": "Male",
+  "nationality": {
+    "@type": "Country",
+    "name": "India"
+  },
+  "homeLocation": {
+    "@type": "Place",
+    "name": "Lakhimpur, Assam, India"
+  },
+  "address": {
+    "@type": "PostalAddress",
+    "addressLocality": "Lakhimpur",
+    "addressRegion": "Assam",
+    "addressCountry": "India"
+  },
+  "url": CANONICAL_URL,
+  "alumniOf": [
+    {
+      "@type": "EducationalOrganization",
+      "name": "High School (Lakhimpur, Assam)",
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Lakhimpur",
+        "addressRegion": "Assam",
+        "addressCountry": "India"
+      }
+    }
+  ],
+  "hasCredential": [
+    {
+      "@type": "EducationalOccupationalCredential",
+      "credentialCategory": "High School Diploma / Secondary Education",
+      "name": "High School Completion (Completed Feb 2026)",
+      "dateCreated": "2026-02",
+      "recognizedBy": {
+        "@type": "EducationalOrganization",
+        "name": "Secondary Education Board, Lakhimpur, Assam, India"
+      }
+    }
+  ],
+  "affiliation": [
+    {
+      "@type": "EducationalOrganization",
+      "name": "Higher Secondary (Computer Science)",
+      "description": "Currently pursuing Higher Secondary education with Computer Science in Lakhimpur, Assam, India",
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Lakhimpur",
+        "addressRegion": "Assam",
+        "addressCountry": "India"
+      }
+    }
+  ],
+  "image": {
+    "@type": "ImageObject",
+    "@id": `${CANONICAL_URL}/#primaryimage`,
+    "url": PORTRAIT_URL,
+    "contentUrl": PORTRAIT_URL,
+    "caption": "Dev Borah (Bitupan Borah), Software Developer",
+    "width": 1215,
+    "height": 1295
+  },
+  "email": "bitzzdev@gmail.com",
+  "jobTitle": "Software Developer",
+  "worksFor": {
+    "@type": "Organization",
+    "@id": `${CANONICAL_URL}/xeh#org`,
+    "name": "XEH",
+    "alternateName": "XEHhq",
+    "url": "https://xeh.devs.surf"
+  },
+  "description": "Dev Borah (legal name Bitupan Borah, online as Bitz, @bitz.dev, and @bitzzdev) is a software developer and systems creator from Lakhimpur, Assam, India.",
+  "sameAs": [
+    "https://github.com/bitzzzdev",
+    "https://github.com/bitzzdev",
+    "https://modrinth.com/user/bitzzdev",
+    "https://www.threads.com/@bitzzdev",
+    "https://gitlab.com/bitzzdev",
+    "https://ko-fi.com/bitzzdev",
+    "https://www.reddit.com/user/bitzzdev/",
+    "https://x.com/bitzzdev",
+    "https://www.linkedin.com/in/bitzzdev/",
+    "https://orcid.org/0009-0004-2013-2999",
+    "https://instagram.com/bitzzdev",
+    "https://www.youtube.com/@bitzzzdev"
+  ],
+  "@reverse": { "creator": [
+    {
+      "@type": "SoftwareSourceCode",
+      "name": "DEVos",
+      "codeRepository": "https://gitlab.com/bitzzdev/devOs",
+      "programmingLanguage": "Python",
+      "description": "Early native Linux project for the Realme C11 2021 (RMX3231): research, kernel/firmware analysis, boot/initramfs work, and custom Linux userspace."
+    },
+    {
+      "@type": "SoftwareSourceCode",
+      "name": "quickShelf",
+      "codeRepository": "https://gitlab.com/bitzzdev/quickShelf",
+      "programmingLanguage": "Rust",
+      "description": "Rust-based Wayland desktop widget and Waybar popover for pinned app shortcuts, image drop previews, and quick access to media and launcher actions."
+    },
+    {
+      "@type": "SoftwareSourceCode",
+      "name": "devSubstrate",
+      "codeRepository": "https://gitlab.com/bitzzdev/devSubstrate",
+      "programmingLanguage": "Shell",
+      "description": "A research substrate for modern engineering: AI API architectures, terminal-native agents, and OS repair notes."
+    },
+    {
+      "@type": "SoftwareSourceCode",
+      "name": "devLauncher",
+      "codeRepository": "https://gitlab.com/bitzzdev/devLauncher",
+      "programmingLanguage": "Kotlin",
+      "description": "Minimal Launcher for Android designed to reduce screen time with keyboard-driven access."
+    },
+    {
+      "@type": "SoftwareSourceCode",
+      "name": "bitzdots",
+      "codeRepository": "https://gitlab.com/bitzzdev/bitzdots",
+      "programmingLanguage": "Shell",
+      "description": "Lean Arch Linux Hyprland dotfiles with automatic wallust theming and low-end optimization."
+    },
+    {
+      "@type": "SoftwareSourceCode",
+      "name": "oha",
+      "codeRepository": "https://gitlab.com/bitzzdev/oha",
+      "programmingLanguage": "C",
+      "description": "Terminal-based fullscreen text editor written in C with syntax highlighting and file manager."
+    }
+  ] },
+  "knowsAbout": [
+    "Rust",
+    "Rust (Programming Language)",
+    "TypeScript",
+    "Next.js",
+    "React",
+    "C++",
+    "C (Programming Language)",
+    "Python",
+    "JavaScript",
+    "Java",
+    "Arch Linux",
+    "Linux",
+    "Hyprland",
+    "Fish Shell",
+    "Bash Scripting",
+    "Azure VPS",
+    "Microsoft Azure",
+    "Firebase",
+    "Cloud Infrastructure",
+    "Google Cloud Shell",
+    "Zed Editor",
+    "Neovim",
+    "Git",
+    "GitHub",
+    "Systems Programming",
+    "Command Line Interface (CLI)",
+    "Web Performance Optimization"
+  ],
+  "mainEntityOfPage": {
+    "@type": "ProfilePage",
+    "@id": `${CANONICAL_URL}/#profilepage`
+  }
+};
+
+const brandJsonLd = {
+  "@type": "Brand",
+  "@id": `${CANONICAL_URL}/#brand`,
+  "name": "Bitz",
+  "alternateName": ["bitz.dev", "bitzzdev", "Dev Borah"],
+  "url": CANONICAL_URL,
+  "logo": `${CANONICAL_URL}/favicon.png`,
+  "founder": {
+    "@id": `${CANONICAL_URL}/#person`
+  }
+};
+
+const websiteJsonLd = {
+  "@type": "WebSite",
+  "@id": `${CANONICAL_URL}/#website`,
+  "url": CANONICAL_URL,
+  "name": "Bitz: Dev Borah",
+  "alternateName": [
+    "bitz.is-a.dev",
+    "bitz.dev",
+    "Dev Borah Portfolio",
+    "Bitupan Borah Portfolio",
+    "bitzzdev"
+  ],
+  "description": "Official personal website and developer portfolio of Dev Borah (Bitupan Borah), software developer and open source creator.",
+  "publisher": {
+    "@id": `${CANONICAL_URL}/#person`
+  },
+  "inLanguage": "en"
+};
+
+const profilePageJsonLd = {
+  "@type": "ProfilePage",
+  "@id": `${CANONICAL_URL}/#profilepage`,
+  "url": CANONICAL_URL,
+  "name": "Dev Borah (Bitupan Borah) | Software Developer in Assam",
+  "isPartOf": {
+    "@id": `${CANONICAL_URL}/#website`
+  },
+  "about": {
+    "@id": `${CANONICAL_URL}/#person`
+  },
+  "mainEntity": {
+    "@id": `${CANONICAL_URL}/#person`
+  },
+  "primaryImageOfPage": {
+    "@id": `${CANONICAL_URL}/#primaryimage`
+  }
+};
+
+const schemaGraph = {
+  "@context": "https://schema.org",
+  "@graph": [personJsonLd, brandJsonLd, websiteJsonLd, profilePageJsonLd]
+};
+
 export const metadata: Metadata = {
-  title: "Dev Borah | Software Developer & Open-Source Creator",
-  description:
-    "Dev Borah (Bitupan Borah) is a software developer and open-source creator from Lakhimpur, Assam, India. Building low-latency web platforms, Linux tooling, and systems software. Open source on GitHub and GitLab.",
+  title: { absolute: homeTitle },
+  description: homeDescription,
   alternates: {
     canonical: "https://bitz.is-a.dev",
   },
@@ -25,9 +266,8 @@ export const metadata: Metadata = {
     locale: "en_US",
     url: "https://bitz.is-a.dev",
     siteName: "Bitz: Dev Borah",
-    title: "Dev Borah | Software Developer & Open-Source Creator",
-    description:
-      "Official website and portfolio of Dev Borah (Bitupan Borah, @bitz.dev, @bitzzdev): software developer and open-source creator based in Assam, India.",
+    title: homeTitle,
+    description: homeDescription,
     firstName: "Dev",
     lastName: "Borah",
     username: "bitzzdev",
@@ -45,9 +285,8 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     site: "@bitzzdev",
     creator: "@bitzzdev",
-    title: "Dev Borah | Software Developer & Open-Source Creator",
-    description:
-      "Official portfolio of Dev Borah (Bitupan Borah, @bitz.dev, @bitzzdev): software developer in Assam, India.",
+    title: homeTitle,
+    description: homeDescription,
     images: ["https://ipfhkjeedqyo2rxr.public.blob.vercel-storage.com/me.jpg"],
   },
 };
@@ -60,6 +299,7 @@ export default async function Home() {
 
   return (
     <>
+      <JsonLd data={schemaGraph} />
       {/* Structural side rails (faint vertical lines that run the full page height) */}
       <div className="rails" aria-hidden="true" />
 
@@ -77,12 +317,11 @@ export default async function Home() {
               <div className="hero__textrow">
                 <div>
                   <h1 className="hero__title">
-                    Dev Borah (Bitupan Borah), Software Developer
+                    Dev Borah (Bitupan Borah)
                   </h1>
                   <p className="hero__subtitle">
-                    Software developer and open-source creator from Lakhimpur,
-                    Assam, India. Building low-latency web platforms, Linux
-                    tooling, and systems software.
+                    I’m a software developer from Lakhimpur, Assam, India. I build
+                    open-source Linux tools, web platforms and systems software.
                   </p>
                   <p className="hero__subtitle">
                     <Link
@@ -131,7 +370,7 @@ export default async function Home() {
               </div>
               <div className="am-gallery-preview">
                 {galleryImages.slice(0, 4).map((image) => (
-                  <Link key={image.filename} href={dnsUrl(image.url) || `/gallery/${image.filename}`} className="am-gallery-item">
+                  <Link key={image.filename} href={`/gallery/${encodeURIComponent(image.filename)}`} className="am-gallery-item">
                     <GalleryImage
                       src={dnsUrl(image.url) || `/gallery/${image.filename}`}
                       alt={image.title}
@@ -246,63 +485,69 @@ export default async function Home() {
                 <div className="dossier-item">
                   <span className="dossier-label">GitHub</span>
                   <span className="dossier-val">
-                    <a href="https://github.com/bitzzzdev" target="_blank" rel="noreferrer">@bitzzzdev</a>{" "}
+                    <a href="https://github.com/bitzzzdev" target="_blank" rel="me noreferrer">@bitzzzdev</a>{" "}
                     <span className="dossier-val--muted">/</span>{" "}
-                    <a href="https://github.com/bitzzdev" target="_blank" rel="noreferrer">@bitzzdev</a>
+                    <a href="https://github.com/bitzzdev" target="_blank" rel="me noreferrer">@bitzzdev</a>
                   </span>
                 </div>
                 <div className="dossier-item">
                   <span className="dossier-label">GitLab</span>
                   <span className="dossier-val">
-                    <a href="https://gitlab.com/bitzzdev" target="_blank" rel="noreferrer">@bitzzdev</a>
+                    <a href="https://gitlab.com/bitzzdev" target="_blank" rel="me noreferrer">@bitzzdev</a>
                   </span>
                 </div>
                 <div className="dossier-item">
                   <span className="dossier-label">Ko-fi</span>
                   <span className="dossier-val">
-                    <a href="https://ko-fi.com/bitzzdev" target="_blank" rel="noreferrer">bitzzdev</a>
+                    <a href="https://ko-fi.com/bitzzdev" target="_blank" rel="me noreferrer">bitzzdev</a>
                   </span>
                 </div>
                 <div className="dossier-item">
                   <span className="dossier-label">Modrinth</span>
                   <span className="dossier-val">
-                    <a href="https://modrinth.com/user/bitzzdev" target="_blank" rel="noreferrer">bitzzdev</a>
+                    <a href="https://modrinth.com/user/bitzzdev" target="_blank" rel="me noreferrer">bitzzdev</a>
                   </span>
                 </div>
                 <div className="dossier-item">
                   <span className="dossier-label">Reddit</span>
                   <span className="dossier-val">
-                    <a href="https://www.reddit.com/user/bitzzdev/" target="_blank" rel="noreferrer">u/bitzzdev</a>
+                    <a href="https://www.reddit.com/user/bitzzdev/" target="_blank" rel="me noreferrer">u/bitzzdev</a>
                   </span>
                 </div>
                 <div className="dossier-item">
                   <span className="dossier-label">X / Twitter</span>
                   <span className="dossier-val">
-                    <a href="https://x.com/bitzzdev" target="_blank" rel="noreferrer">@bitzzdev</a>
+                    <a href="https://x.com/bitzzdev" target="_blank" rel="me noreferrer">@bitzzdev</a>
                   </span>
                 </div>
                 <div className="dossier-item">
                   <span className="dossier-label">LinkedIn</span>
                   <span className="dossier-val">
-                    <a href="https://www.linkedin.com/in/bitzzdev/" target="_blank" rel="noreferrer">bitzzdev</a>
+                    <a href="https://www.linkedin.com/in/bitzzdev/" target="_blank" rel="me noreferrer">bitzzdev</a>
                   </span>
                 </div>
                 <div className="dossier-item">
                   <span className="dossier-label">ORCID</span>
                   <span className="dossier-val">
-                    <a href="https://orcid.org/0009-0004-2013-2999" target="_blank" rel="noreferrer">0009-0004-2013-2999</a>
+                    <a href="https://orcid.org/0009-0004-2013-2999" target="_blank" rel="me noreferrer">0009-0004-2013-2999</a>
                   </span>
                 </div>
                 <div className="dossier-item">
                   <span className="dossier-label">Instagram</span>
                   <span className="dossier-val">
-                    <a href="https://instagram.com/bitzzdev" target="_blank" rel="noreferrer">@bitzzdev</a>
+                    <a href="https://instagram.com/bitzzdev" target="_blank" rel="me noreferrer">@bitzzdev</a>
                   </span>
                 </div>
                 <div className="dossier-item">
                   <span className="dossier-label">Threads</span>
                   <span className="dossier-val">
-                    <a href="https://www.threads.com/@bitzzdev" target="_blank" rel="noreferrer">@bitzzdev</a>
+                    <a href="https://www.threads.com/@bitzzdev" target="_blank" rel="me noreferrer">@bitzzdev</a>
+                  </span>
+                </div>
+                <div className="dossier-item">
+                  <span className="dossier-label">YouTube</span>
+                  <span className="dossier-val">
+                    <a href="https://www.youtube.com/@bitzzzdev" target="_blank" rel="me noreferrer">@bitzzzdev</a>
                   </span>
                 </div>
                 <div className="dossier-item">
