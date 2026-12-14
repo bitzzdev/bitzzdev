@@ -5,6 +5,9 @@ The format is based on Keep a Changelog, and this project adheres to Semantic Ve
 
 ## [Unreleased]
 
+### Fixed
+- The annual contribution Wave now fits the available width and shows weekly totals for @bitzzzdev. Set GITHUB_CONTRIBUTIONS_TOKEN on the server for hourly GitHub data. A dated public snapshot replaces random fallback activity.
+
 ### Added
 - Added an XEH (XEHhq) section to the homepage and a dedicated indexable page at `/xeh` covering the organization, the team (Dev Borah, founder and lead developer; Biswajit Tanti, product lead and developer; Abhilasha Ray, marketing head), the products DEVdots and XEHkit, focus areas, engineering philosophy, technology, and links, with Organization and Person structured data, a canonical URL, and a sitemap entry so search engines can index it.
 - Added an XEH link to the header and footer navigation and a "Now" section to the profile README.

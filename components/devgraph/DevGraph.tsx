@@ -19,9 +19,9 @@ import {
   type AnimationDef,
   type StyleDef,
 } from "./registry";
-import { Fragment, useId, useState, type ReactElement } from "react";
+import { Fragment, useEffect, useRef, useId, useState, type ReactElement } from "react";
 
-export type Point = { date: string; value: number };
+export type Point = { startDate?: string; date: string; value: number };
 
 /** Re-exported registry helpers so consumers can extend without touching DevGraph. */
 export { registerStyle, registerAnimation, buildStyleTree, buildAnimationTree };
@@ -103,6 +103,7 @@ export type Part = (typeof parts)[number];
 export type Visibility = Partial<Record<Part, boolean>>;
 
 export type Options = {
+  unit?: string;
   category?: Category;
   animationMode?: "Auto" | AnimationMode | "Off";
   animation?: Style;
@@ -526,6 +527,7 @@ export default function DevGraph({
 }
 
 function Plot({
+  unit = "commits",
   animation,
   data,
   visible: v = {},
@@ -536,6 +538,18 @@ function Plot({
 }: Options) {
   const [hover, set] = useState<number>();
   const pixel = variant === "Pixelated";
+  const svg = useRef<SVGSVGElement>(null);
+  const [width, setWidth] = useState(1000);
+  const responsive = style === "Wave" && !pixel && data.some((p) => p.value);
+  useEffect(() => {
+    if (!responsive || !svg.current) return;
+    const observer = new ResizeObserver(([entry]) => {
+      if (entry.contentRect.width) setWidth(entry.contentRect.width);
+    });
+    observer.observe(svg.current);
+    return () => observer.disconnect();
+  }, [responsive]);
+  const plotWidth = responsive ? width : 1000;
   const sweep = (index: number, size: number) => ({
     animationDelay: (index / size) * 3.8 - 4.8 + "s",
   });
@@ -544,7 +558,7 @@ function Plot({
   const gradient = useId();
   if (!data.length || !data.some((p) => p.value))
     return v.empty === false ? null : (
-      <div className="empty">No commits in this period</div>
+      <div className="empty">No {unit} in this period</div>
     );
   const n = data.length,
     max = Math.max(...data.map((p) => p.value)),
@@ -649,7 +663,7 @@ function Plot({
     bar = style === "Bars",
     m = candle ? chartGroups.length : n;
   const x = (i: number) =>
-      bar || candle || m === 1 ? ((i + 0.5) / m) * 1000 : (i / (m - 1)) * 1000,
+      bar || candle || m === 1 ? ((i + 0.5) / m) * plotWidth : (i / (m - 1)) * plotWidth,
     y = (v: number) => 200 - (v / top) * 200;
   const trace =
     pixel && ["Wave", "Line", "Area"].includes(style)
@@ -724,7 +738,8 @@ function Plot({
         width="100%"
         height="200"
         preserveAspectRatio="none"
-        viewBox="0 0 1000 200"
+        ref={svg}
+        viewBox={`0 0 ${plotWidth} 200`}
         style={{ position: "relative", overflow: "visible" }}
         onPointerLeave={() => set(undefined)}
         onPointerMove={(e) => {
@@ -770,7 +785,7 @@ function Plot({
           <>
             {v.fill !== false && (
               <path
-                d={wave + " L1000 200H0Z"}
+                d={wave + ` L${plotWidth} 200H0Z`}
                 fill={"url(#" + gradient + (pixel ? "-dots" : "") + ")"}
               />
             )}
@@ -925,7 +940,10 @@ function Plot({
           style={{
             position: "absolute",
             top: 0,
-            left: Math.min(65, x(h) / 10) + "%",
+            left: (100 * x(h)) / plotWidth + "%",
+            transform: `translateX(-${100 * x(h) / plotWidth}%)`,
+            width: "max-content",
+            maxWidth: "100%",
             background: "#202829",
             color: "white",
             padding: 9,
@@ -933,6 +951,8 @@ function Plot({
             pointerEvents: "none",
           }}
         >
+          {!candle && data[h].startDate && data[h].startDate !== data[h].date &&
+            fmt(data[h].startDate) + " – "}
           {label(h)} ·{" "}
           {candle
             ? "O/H/L/C " +
@@ -942,7 +962,7 @@ function Plot({
                 Math.min(...chartGroups[h].map((p) => p.value)),
                 chartGroups[h].at(-1)?.value,
               ].join("/")
-            : data[h].value + " commits"}
+            : data[h].value + " " + unit}
         </div>
       )}
     </div>

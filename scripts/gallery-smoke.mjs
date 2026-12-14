@@ -31,6 +31,8 @@ before(async () => {
   const options = {
     env: {
       ...process.env,
+      GITHUB_CONTRIBUTIONS_TOKEN: '',
+      GITHUB_TOKEN: '',
       DNS_ENV: 'preview',
       DNS_DEPLOYMENT_URL: `http://127.0.0.1:${fixture.address().port}`,
     },
@@ -86,4 +88,17 @@ test('gallery detail uses lower mobile quality and links to the original', async
   assert.match(figure, /<source media="\(max-width: 768px\)"[^>]*&amp;q=60/);
   assert.match(figure, /<img[^>]*&amp;q=72/);
   assert.match(html, /<p class="gallery-image-desc">A long caption/);
+});
+
+test('the annual Wave uses 53 weekly buckets and preserves the public snapshot total', async () => {
+  const html = await page('/');
+  const graph = html.match(/<section [^>]*id="contribution-graph"[^>]*>(.*?)<\/section>/s)?.[1];
+  assert.ok(graph);
+  assert.match(graph, /1065/);
+  assert.match(graph, /@bitzzzdev/);
+  assert.match(graph, /Snapshot/);
+  const wave = graph.match(/class="ripple" d="([^"]+)"/)?.[1];
+  assert.ok(wave);
+  assert.equal(wave.match(/C/g)?.length, 52);
+  assert.doesNotMatch(wave, /NaN|Infinity/);
 });

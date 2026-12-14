@@ -326,10 +326,11 @@ export default async function Home() {
               </div>
 
               <MinimalSkillsList />
-              <ContributionGraph data={contributionData} />
             </div>
           </div>
         </section>
+
+        <ContributionGraph {...contributionData} />
 
         {/* Services section */}
         <section className="am-section" id="services" aria-labelledby="services-heading">
