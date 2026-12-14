@@ -24,6 +24,7 @@ import {
   useEffect,
   useRef,
   useId,
+  useSyncExternalStore,
   useState,
   type CSSProperties,
   type ReactElement,
@@ -76,6 +77,7 @@ export type AnimationMode = "Auto" | "StyleSpecific" | "Single" | "Off";
 
 export type Variant = "HD" | "Pixelated";
 export type Picker =
+  | "backgroundPicker"
   | "themePicker"
   | "uiPicker"
   | "fontPicker"
@@ -88,6 +90,7 @@ export type Picker =
   | "animationPicker";
 
 export const parts = [
+  "backgroundPicker",
   "themePicker",
   "uiPicker",
   "fontPicker",
@@ -122,6 +125,33 @@ export type Part = (typeof parts)[number];
 export type Visibility = Partial<Record<Part, boolean>>;
 
 export const defaultRanges = [7, 30, 90, 365] as const;
+type Theme = "dark" | "light" | "auto";
+
+function readSiteTheme(): "dark" | "light" {
+  for (const node of [document.documentElement, document.body]) {
+    const mode = node?.dataset.theme;
+    if (mode === "dark" || mode === "light") return mode;
+    if (node?.classList.contains("dark")) return "dark";
+    if (node?.classList.contains("light")) return "light";
+  }
+  const scheme = getComputedStyle(document.documentElement).colorScheme;
+  if (scheme === "dark" || scheme === "light") return scheme;
+  return window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+}
+
+function watchSiteTheme(refresh: () => void) {
+  const media = window.matchMedia("(prefers-color-scheme: dark)");
+  const observer = new MutationObserver(refresh);
+  for (const node of [document.documentElement, document.body]) {
+    if (node) observer.observe(node, { attributeFilter: ["data-theme", "class", "style"] });
+  }
+  media.addEventListener("change", refresh);
+  return () => {
+    media.removeEventListener("change", refresh);
+    observer.disconnect();
+  };
+}
+
 export type Options = {
   unit?: string;
   weeklyForLongRanges?: boolean;
@@ -155,7 +185,10 @@ export type Options = {
   defaultColor?: string;
   colorPresets?: Readonly<Record<string, string>>;
   onColorChange?: (color: string) => void;
-  theme?: "light" | "dark";
+  theme?: Theme;
+  /** Any CSS color, including a site variable. Omit for theme defaults. */
+  background?: string;
+  onBackgroundChange?: (color: string) => void;
   ui?: "Rounded" | "Square";
   font?: string;
 };
@@ -287,9 +320,11 @@ export function normalizeHex(value: string) {
   );
 }
 function HexInput({
+  label = "Custom hex",
   value,
   onChange,
 }: {
+  label?: string;
   value: string;
   onChange: (v: string) => void;
 }) {
@@ -302,10 +337,10 @@ function HexInput({
   }
   return (
     <div className="dg-hex">
-      <span aria-hidden />
+      <span aria-hidden style={{ background: value || "var(--surface)" }} />
       <input
         type="text"
-        aria-label="Custom hex"
+        aria-label={label}
         aria-invalid={!valid}
         spellCheck={false}
         placeholder="#RRGGBB"
@@ -366,7 +401,9 @@ export default function DevGraph({
   pickerType = "tree",
   pickerLabels = {},
   pickerWidths = {},
-  theme: initialTheme = "light",
+  theme: initialTheme = "auto",
+  background = "",
+  onBackgroundChange,
   ui: initialUi = "Rounded",
   font: initialFont = typefaces[0],
   style = "Area",
@@ -377,7 +414,11 @@ export default function DevGraph({
   visible = {},
   ...props
 }: Options) {
-  const [theme, setTheme] = useChoice(initialTheme);
+  const [themeMode, setTheme] = useChoice<Theme>(initialTheme);
+  const siteTheme = useSyncExternalStore(watchSiteTheme, readSiteTheme, () => "dark" as const);
+  const theme = themeMode === "auto" ? siteTheme : themeMode;
+  const [surface, setSurface] = useChoice(background, onBackgroundChange);
+
   const [ui, setUi] = useChoice(initialUi);
   const [font, setFont] = useChoice<string>(initialFont);
   const [period, choosePeriod] = useChoice(
@@ -576,6 +617,7 @@ export default function DevGraph({
     <div
       className="devgraph"
       data-theme={theme}
+      data-theme-mode={themeMode}
       data-motion={
         visible.motion !== false && action !== "Off" && effect !== "none"
       }
@@ -586,7 +628,12 @@ export default function DevGraph({
       data-ui={ui}
       data-animation-mode={action}
       style={
-        { fontFamily: fontStack(font), "--dg-accent": ink } as CSSProperties
+        {
+          fontFamily: fontStack(font),
+          "--dg-accent": ink,
+          "--surface": surface || undefined,
+          colorScheme: theme,
+        } as CSSProperties
       }
     >
       <div className="dg-selects" data-layout={pickerLayout}>
@@ -663,6 +710,23 @@ export default function DevGraph({
           </div>,
           pickerWidths.colorPicker,
         )}
+        {control(
+          "backgroundPicker",
+          "Background",
+          <div className="dg-colors">
+            <HexInput label="Background hex" value={normalizeHex(surface) ?? ""} onChange={setSurface} />
+            {menu("backgroundPicker", "Background", surface || "default",
+              [
+                { label: "Reset", value: "default" },
+                { label: "Charcoal", value: "#161518", swatch: "#161518" },
+                { label: "Black", value: "#000000", swatch: "#000000" },
+                { label: "White", value: "#ffffff", swatch: "#ffffff" },
+                { label: "Transparent", value: "transparent" },
+              ],
+              (v) => setSurface(v === "default" ? background : v))}
+          </div>,
+          pickerWidths.backgroundPicker,
+        )}
         {rangeItems.length > 0 &&
           control(
             "rangePicker",
@@ -677,9 +741,9 @@ export default function DevGraph({
             pickerWidths.rangePicker,
           )}
         {control("themePicker", "Theme",
-          menu("themePicker", "Theme", theme,
-            [{ value: "dark", label: "Dark" }, { value: "light", label: "Light" }],
-            (v) => setTheme(v as "dark" | "light")), pickerWidths.themePicker)}
+          menu("themePicker", "Theme", themeMode,
+            [{ value: "auto", label: "Auto" }, { value: "dark", label: "Dark" }, { value: "light", label: "Light" }],
+            (v) => setTheme(v as Theme)), pickerWidths.themePicker)}
         {control("uiPicker", "Appearance",
           menu("uiPicker", "Appearance", ui,
             ["Square", "Rounded"].map((value) => ({ value, label: value })),

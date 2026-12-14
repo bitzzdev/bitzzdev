@@ -98,10 +98,12 @@ test('the annual Wave uses 53 weekly buckets and preserves the public snapshot t
   assert.match(graph, /@bitzzzdev/);
   assert.match(graph, /Snapshot/);
   for (const label of ['Category', 'Graph style', 'Art variant', 'Animation mode',
-    'Color', 'Date range', 'Theme', 'Appearance', 'Typeface']) {
+    'Color', 'Background', 'Date range', 'Theme', 'Appearance', 'Typeface']) {
     assert.ok(graph.includes(`aria-label="${label}"`), `Missing ${label} tree`);
   }
-  assert.equal(graph.match(/role="tree"/g)?.length, 9);
+  assert.equal(graph.match(/role="tree"/g)?.length, 10);
+  assert.match(graph, /data-theme-mode="auto"/);
+  assert.match(graph, /aria-label="Background hex"/);
   assert.match(graph, /Single/);
   assert.match(graph, /Pixelated/);
   const wave = graph.match(/class="ripple" d="([^"]+)"/)?.[1];

@@ -37,7 +37,7 @@ export function ContributionGraph({ data, archived }: ContributionGraphProps) {
             data={data}
             style="Wave"
             variant="HD"
-            theme="dark"
+            theme="auto"
             defaultColor="#059669"
             animationMode="Auto"
             ui="Square"
