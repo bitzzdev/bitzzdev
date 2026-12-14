@@ -192,7 +192,7 @@ export function TreeSelect({
             ? rows.find((r) => !r.item.children?.length)
             : rows[next < 0 ? 0 : next];
         if (row) {
-          const hasKids = row.item.children && row.item.children.length > 0;
+          const hasKids = (row.item.children?.length ?? 0) > 0;
           if (hasKids && !row.item.disabled) {
             toggleNode(row.path);
           } else if (!row.item.disabled) {
