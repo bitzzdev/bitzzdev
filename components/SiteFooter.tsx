@@ -1,3 +1,4 @@
+import CopyrightYear from "@/components/CopyrightYear";
 import Link from "next/link";
 
 export default function SiteFooter() {
@@ -5,7 +6,7 @@ export default function SiteFooter() {
     <footer className="am-footer">
       <div className="am-footer-inner">
         <div>
-          &copy; {new Date().getFullYear()} bitz.is-a.dev. Handcrafted in India. All rights reserved.
+          &copy; <CopyrightYear /> bitz.is-a.dev. Handcrafted in India. All rights reserved.
         </div>
         <div className="am-footer-links">
           <Link href="/repos">Repos</Link>

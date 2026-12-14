@@ -1,3 +1,4 @@
+import CopyrightYear from "@/components/CopyrightYear";
 import { Metadata } from "next";
 import SiteHeader from "@/components/SiteHeader";
 import SiteFooter from "@/components/SiteFooter";
@@ -5,9 +6,9 @@ import LicenseHeader from "@/components/LicenseHeader";
 import LicenseReturnLink from "@/components/LicenseReturnLink";
 
 export const metadata: Metadata = {
-  title: "Dev Personal & Commercial License (DPCL-1.0) | bitz.dev",
+  title: "Dev Personal & Commercial License (DPCL-1.0) | bitzzdev",
   description:
-    "Dev Personal & Commercial License version 1.0. Personal and non-commercial use granted royalty-free; commercial use requires a separate license from Dev Borah (bitz.dev).",
+    "Dev Personal & Commercial License version 1.0. Personal and non-commercial use granted royalty-free; commercial use requires a separate license from Dev Borah (bitzzdev).",
   alternates: {
     canonical: "https://bitz.is-a.dev/license",
   },
@@ -45,13 +46,13 @@ export default function LicensePage() {
 
               <div className="writing-content" style={{ overflowWrap: "break-word" }}>
                 <p>
-                  <strong>Copyright (c) 2026 Dev Borah (Bitupan Borah).</strong> All rights reserved.
+                  <strong>Copyright (c) <CopyrightYear /> Dev Borah (Bitupan Borah).</strong> All rights reserved.
                 </p>
                 <p>
                   <strong>Licensor:</strong> Dev Borah
                 </p>
                 <p>
-                  <strong>Developer identities:</strong> {"dev"} / {"bitzzdev"} / {"bitzzzdev"} / {"bitz.dev"}
+                  <strong>Developer identities:</strong> {"dev"} / {"bitzzdev"} / {"bitzzzdev"}
                 </p>
                 <p>
                   <strong>Official website:</strong>{" "}
@@ -138,7 +139,7 @@ export default function LicensePage() {
                   Required attribution:
                 </p>
                 <p>
-                  Originally developed by Dev Borah (bitz.dev).<br />
+                  Originally developed by Dev Borah (bitzzdev).<br />
                   Official website: <a href="https://bitz.is-a.dev/" target="_blank" rel="noreferrer">
                     https://bitz.is-a.dev/
                   </a>
@@ -262,7 +263,7 @@ export default function LicensePage() {
                   inquiries:
                 </p>
                 <p>
-                  <strong>Licensor:</strong> Dev Borah (bitz.dev)<br />
+                  <strong>Licensor:</strong> Dev Borah (bitzzdev)<br />
                   <strong>Website:</strong>{" "}
                   <a href="https://bitz.is-a.dev/" target="_blank" rel="noreferrer">
                     https://bitz.is-a.dev/
@@ -275,7 +276,7 @@ export default function LicensePage() {
                 <hr />
                 <p>
                   DPCL-1.0<br />
-                  Copyright (c) 2026 Dev Borah. All rights reserved.
+                  Copyright (c) <CopyrightYear /> Dev Borah. All rights reserved.
                 </p>
               </div>
             </article>

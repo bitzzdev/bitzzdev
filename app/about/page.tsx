@@ -56,7 +56,7 @@ export default async function AboutPage() {
         givenName: 'Dev',
         familyName: 'Borah',
         additionalName: 'Bitupan',
-        alternateName: ['Bitupan Borah', 'Bitz', 'bitz.dev', 'bitzzdev'],
+        alternateName: ['Bitupan Borah', 'Bitz', 'bitzzdev'],
         birthDate: '2008-08-25',
         gender: 'Male',
         nationality: {
@@ -83,7 +83,7 @@ export default async function AboutPage() {
           alternateName: 'XEHhq',
           url: 'https://xeh.devs.surf',
         },
-        description: 'Dev Borah (legal name Bitupan Borah, online as Bitz, @bitz.dev, and @bitzzdev) is a software developer and systems creator from Lakhimpur, Assam, India.',
+        description: 'Dev Borah (legal name Bitupan Borah, online as Bitz and @bitzzdev) is a software developer and systems creator from Lakhimpur, Assam, India.',
         sameAs: [
           'https://github.com/bitzzdev',
           'https://gitlab.com/bitzzdev',
@@ -145,7 +145,7 @@ export default async function AboutPage() {
             <div className="about-grid">
               <div className="about-bio">
                 <p>
-                  Hey, I&apos;m Dev Borah (legally Bitupan Borah, known online as @bitz.dev and @bitzzdev). Honestly, I became a developer because I just really love computer stuff. Ever since I first touched a computer, tinkering with software, understanding how systems work under the hood, and building open-source projects from scratch has been what excites me every day. That&apos;s the simple truth.
+                  Hey, I&apos;m Dev Borah (legally Bitupan Borah, known online as @bitzzdev). Honestly, I became a developer because I just really love computer stuff. Ever since I first touched a computer, tinkering with software, understanding how systems work under the hood, and building open-source projects from scratch has been what excites me every day. That&apos;s the simple truth.
                 </p>
                 <p>
                   I love clean code, lightning-fast interfaces, and getting rid of unnecessary bloat. Whether it&apos;s crafting responsive web applications, configuring cloud infrastructure with Azure VPS and Firebase, designing developer tools, or optimizing performance so things load instantly, I treat every project as something to build with genuine care, technical discipline, and craft.

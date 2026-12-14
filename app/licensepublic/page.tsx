@@ -1,3 +1,4 @@
+import CopyrightYear from "@/components/CopyrightYear";
 import { Metadata } from "next";
 import SiteHeader from "@/components/SiteHeader";
 import SiteFooter from "@/components/SiteFooter";
@@ -5,9 +6,9 @@ import LicenseHeader from "@/components/LicenseHeader";
 import LicenseReturnLink from "@/components/LicenseReturnLink";
 
 export const metadata: Metadata = {
-  title: "Dev Personal Public License (DPPL-1.0) | bitz.dev",
+  title: "Dev Personal Public License (DPPL-1.0) | bitzzdev",
   description:
-    "Dev Personal Public License version 1.0. Private use is credit-free; public/forked changes need visible credit; public repositories need a README contribution credit; commercial use requires a separate paid license from Dev Borah (bitz.dev).",
+    "Dev Personal Public License version 1.0. Private use is credit-free; public/forked changes need visible credit; public repositories need a README contribution credit; commercial use requires a separate paid license from Dev Borah (bitzzdev).",
   alternates: {
     canonical: "https://bitz.is-a.dev/licensepublic",
   },
@@ -45,13 +46,13 @@ export default function LicensePublicPage() {
 
               <div className="writing-content" style={{ overflowWrap: "break-word" }}>
                 <p>
-                  <strong>Copyright (c) 2026 Dev Borah (Bitupan Borah).</strong> All rights reserved.
+                  <strong>Copyright (c) <CopyrightYear /> Dev Borah (Bitupan Borah).</strong> All rights reserved.
                 </p>
                 <p>
                   <strong>Licensor:</strong> Dev Borah
                 </p>
                 <p>
-                  <strong>Developer identities:</strong> {"dev"} / {"bitzzdev"} / {"bitzzzdev"} / {"bitz.dev"}
+                  <strong>Developer identities:</strong> {"dev"} / {"bitzzdev"} / {"bitzzzdev"}
                 </p>
                 <p>
                   <strong>Official website:</strong>{" "}
@@ -144,7 +145,7 @@ export default function LicensePublicPage() {
                   Required public attribution:
                 </p>
                 <p>
-                  Originally developed by Dev Borah (bitz.dev).<br />
+                  Originally developed by Dev Borah (bitzzdev).<br />
                   Official website: <a href="https://bitz.is-a.dev/" target="_blank" rel="noreferrer">
                     https://bitz.is-a.dev/
                   </a>
@@ -161,7 +162,7 @@ export default function LicensePublicPage() {
                   contribution credit in its README (or equivalent documentation), for example:
                 </p>
                 <p>
-                  Originally developed by Dev Borah (bitz.dev).<br />
+                  Originally developed by Dev Borah (bitzzdev).<br />
                   Official website: <a href="https://bitz.is-a.dev/" target="_blank" rel="noreferrer">
                     https://bitz.is-a.dev/
                   </a>
@@ -260,7 +261,7 @@ export default function LicensePublicPage() {
                   inquiries:
                 </p>
                 <p>
-                  <strong>Licensor:</strong> Dev Borah (bitz.dev)<br />
+                  <strong>Licensor:</strong> Dev Borah (bitzzdev)<br />
                   <strong>Website:</strong>{" "}
                   <a href="https://bitz.is-a.dev/" target="_blank" rel="noreferrer">
                     https://bitz.is-a.dev/
@@ -273,7 +274,7 @@ export default function LicensePublicPage() {
                 <hr />
                 <p>
                   DPPL-1.0<br />
-                  Copyright (c) 2026 Dev Borah. All rights reserved.
+                  Copyright (c) <CopyrightYear /> Dev Borah. All rights reserved.
                 </p>
               </div>
             </article>

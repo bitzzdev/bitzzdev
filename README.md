@@ -1,6 +1,6 @@
 # Dev Borah
 
-**Known as bitzzdev | bitz.dev | Software developer and open source creator | Assam, India**
+**Known as bitzzdev | Software developer and open source creator | Assam, India**
 
 I build software across web platforms, systems programming, and developer tooling.
 
@@ -29,7 +29,7 @@ Team: Abhilasha Ray (marketing head), Biswajit Tanti (product lead and developer
 
 ## About
 
-I am Dev Borah (legal identity Bitupan Borah), an independent software developer and systems creator from Lakhimpur, Assam, India. Online I build under the monikers bitzzdev and bitz.dev.
+I am Dev Borah (legal identity Bitupan Borah), an independent software developer and systems creator from Lakhimpur, Assam, India. Online I build under the handle bitzzdev.
 
 My work centers on writing reliable, fast software: native Linux utilities, Wayland desktop components, low-latency web platforms, and graphics shaders.
 

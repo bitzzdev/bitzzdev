@@ -49,7 +49,7 @@ The format is based on Keep a Changelog, and this project adheres to Semantic Ve
 - Updated technical stack categories to include a dedicated cloud and infrastructure section.
 - Synchronized Schema.org knowsAbout graph with Azure VPS, Microsoft Azure, and Firebase.
 - Refined portfolio bio, service descriptions, and performance benchmarks to reflect cloud infrastructure workflows.
-- Updated profile metadata, titles, and schema graphs to optimize Google search discovery for Dev Borah, bitzzdev, and bitz.dev.
+- Updated profile metadata, titles, and schema graphs to optimize Google search discovery for Dev Borah and bitzzdev.
 - Reordered featured projects to highlight DEVos, quickShelf, devSubstrate, devLauncher, bitzdots, and oha.
 - Synchronized Schema.org creator and knowsAbout graph to reflect new projects and Rust competency.
 - Replaced em dashes and legacy punctuation in documentation with human-writing standards.

@@ -1,9 +1,10 @@
+import CopyrightYear from "@/components/CopyrightYear";
 export default function Footer() {
   return (
     <footer className="footer">
       <div className="footer-grid">
         <div className="footer-brand">
-          <div className="footer-logo">bitz.dev</div>
+          <div className="footer-logo">bitzzdev</div>
           <p className="footer-desc">
             High-performance engineering structures and tailored pixel-perfection. Providing absolute code integrity to growing enterprises globally.
           </p>
@@ -66,7 +67,8 @@ export default function Footer() {
         </div>
       </div>
       <div className="footer-bottom">
-        <p>&copy; 2026 bitz.dev. Handcrafted locally in India. All rights reserved.</p>
+        <a href="/licensepublic" target="_blank" rel="noreferrer">Dev Public License (DPPL-1)</a>
+        <p>&copy; <CopyrightYear /> bitzzdev. Handcrafted locally in India. All rights reserved.</p>
         <div className="footer-bottom-links">
           <a href="#">Privacy Policy</a>
           <a href="#">Terms of Service</a>

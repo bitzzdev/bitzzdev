@@ -31,7 +31,6 @@ const personJsonLd = {
   "alternateName": [
     "Bitupan Borah",
     "Bitz",
-    "bitz.dev",
     "bitzzdev",
     "bitzzzdev"
   ],
@@ -107,7 +106,7 @@ const personJsonLd = {
     "alternateName": "XEHhq",
     "url": "https://xeh.devs.surf"
   },
-  "description": "Dev Borah (legal name Bitupan Borah, online as Bitz, @bitz.dev, and @bitzzdev) is a software developer and systems creator from Lakhimpur, Assam, India.",
+  "description": "Dev Borah (legal name Bitupan Borah, online as Bitz and @bitzzdev) is a software developer and systems creator from Lakhimpur, Assam, India.",
   "sameAs": [
     "https://github.com/bitzzzdev",
     "https://github.com/bitzzdev",
@@ -205,7 +204,7 @@ const brandJsonLd = {
   "@type": "Brand",
   "@id": `${CANONICAL_URL}/#brand`,
   "name": "Bitz",
-  "alternateName": ["bitz.dev", "bitzzdev", "Dev Borah"],
+  "alternateName": ["bitzzdev", "Dev Borah"],
   "url": CANONICAL_URL,
   "logo": `${CANONICAL_URL}/favicon.png`,
   "founder": {
@@ -220,7 +219,6 @@ const websiteJsonLd = {
   "name": "Bitz: Dev Borah",
   "alternateName": [
     "bitz.is-a.dev",
-    "bitz.dev",
     "Dev Borah Portfolio",
     "Bitupan Borah Portfolio",
     "bitzzdev"
@@ -441,7 +439,7 @@ export default async function Home() {
             <div className="about-grid">
               <div className="about-bio">
                 <p>
-                  Hey, I&apos;m Dev Borah (legally Bitupan Borah, known online as @bitz.dev and @bitzzdev). Honestly, I became a developer because I just really love computer stuff.
+                  Hey, I&apos;m Dev Borah (legally Bitupan Borah, known online as @bitzzdev). Honestly, I became a developer because I just really love computer stuff.
                   Ever since I first touched a computer, tinkering with software, understanding how systems work under the hood,
                   and building open-source projects from scratch has been what excites me every day. That&apos;s the simple truth.
                 </p>

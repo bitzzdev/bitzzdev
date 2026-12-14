@@ -11,7 +11,6 @@
       "alternateName": [
         "Bitupan Borah",
         "Bitz",
-        "bitz.dev",
         "bitzzdev"
       ],
       "birthDate": "2008-08-25",
@@ -42,7 +41,7 @@
         "height": 1295
       },
       "jobTitle": "Software Developer & Web Developer",
-      "description": "Dev Borah (legal name Bitupan Borah, known online as Bitz, @bitz.dev, and @bitzzdev) is a software developer, web developer, and open-source creator from Lakhimpur, Assam, India.",
+      "description": "Dev Borah (legal name Bitupan Borah, known online as Bitz and @bitzzdev) is a software developer, web developer, and open-source creator from Lakhimpur, Assam, India.",
       "sameAs": [
         "https://github.com/bitzzdev",
         "https://x.com/bitzzdev",
@@ -167,7 +166,6 @@
       "@id": "https://bitz.is-a.dev/#brand",
       "name": "Bitz",
       "alternateName": [
-        "bitz.dev",
         "bitzzdev"
       ],
       "url": "https://bitz.is-a.dev",

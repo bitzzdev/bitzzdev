@@ -23,7 +23,7 @@ export default function AboutModal() {
         </Reveal>
         <Reveal delay={120}>
           <p className="about-heading">
-            Hey I&apos;m Bitupan. I started bitz.dev because I watched businesses struggle with
+            Hey I&apos;m Bitupan. I started bitzzdev because I watched businesses struggle with
             sluggish, over-engineered websites that never converted despite the quality of their
             products.
             <br />

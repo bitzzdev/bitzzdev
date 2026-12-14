@@ -9,7 +9,7 @@ This skill establishes persistent operational guidelines for managing repositori
 
 ## Identity and Profiles
 
-- **Developer / Maintainer**: Dev Borah (online alias `bitzzdev`, `bitz.dev`)
+- **Developer / Maintainer**: Dev Borah (online alias `bitzzdev`)
 - **GitHub Profile**: https://github.com/bitzzdev
 - **GitLab Profile**: https://gitlab.com/bitzzdev
 

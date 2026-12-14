@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import SideRays from "@/components/SideRays";
 
-const TITLES = ["bitz.dev", "bitzdev", "bitzzdev"];
+const TITLES = ["bitzzdev", "bitzzzdev"];
 
 export default function Hero() {
   const [titleIndex, setTitleIndex] = useState(0);

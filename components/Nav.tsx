@@ -8,7 +8,7 @@ export default function Nav() {
   return (
     <nav className="nav">
       <a href="#home" className="nav-logo">
-        bitz.dev
+        bitzzdev
       </a>
       <div className="nav-links">
         <button className="nav-link" onClick={() => setAboutOpen(true)}>

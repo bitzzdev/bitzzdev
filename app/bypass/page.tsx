@@ -1,5 +1,6 @@
 'use client';
 
+import SiteFooter from '@/components/SiteFooter';
 import { useState, Suspense } from 'react';
 import { useRouter, useSearchParams } from 'next/navigation';
 
@@ -86,8 +87,11 @@ function BypassForm() {
 
 export default function BypassPage() {
   return (
-    <Suspense fallback={null}>
-      <BypassForm />
-    </Suspense>
+    <>
+      <Suspense fallback={null}>
+        <BypassForm />
+      </Suspense>
+      <SiteFooter />
+    </>
   );
 }

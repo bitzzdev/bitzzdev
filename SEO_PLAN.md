@@ -79,7 +79,7 @@ Need to investigate:
 ✅ GitHub: bitzzzdev, bitzzdev
 ✅ GitLab: bitzzdev
 ✅ LinkedIn: bitzzdev
-✅ Instagram: bitz.dev
+✅ Instagram: bitzzdev
 ✅ Modrinth: bitzzdev
 ✅ Ko-fi: bitzzdev
 ✅ X/Twitter: @bitzzdev
@@ -93,7 +93,7 @@ Need to test:
 - "Dev Bhorah" - phonetic
 - "Dev Boraha" - extra syllable
 - "Bitupan Borah" - legal name
-- "bitzzdev" vs "bitzzdev" (already consistent)
+- Use "bitzzdev" consistently.
 
 ## Phase 5: Knowledge Panel Readiness Assessment - IN PROGRESS
 

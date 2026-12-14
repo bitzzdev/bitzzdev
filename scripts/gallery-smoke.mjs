@@ -140,3 +140,17 @@ test('robots and the sitemap expose canonical pages and actual image assets', as
   assert.ok(xml.includes('<loc>https://bitz.is-a.dev/gallery/test-0.jpg</loc>'));
   assert.ok(xml.includes(`<image:loc>${original}</image:loc>`));
 });
+
+test('the shared footer and license notices show the current year', async () => {
+  const year = new Date().getUTCFullYear();
+  for (const path of ['/', '/license', '/licensepublic']) {
+    const html = await page(path);
+    const footer = html.match(/<footer\b[^>]*>([\s\S]*?)<\/footer>/)?.[1];
+    assert.ok(footer?.includes('href="/licensepublic"'));
+    assert.ok(footer.includes('DPPL-1'));
+    assert.ok(footer.includes(`<span>${year}</span>`));
+    if (path !== '/') {
+      assert.equal(html.split(`Copyright (c) <span>${year}</span>`).length - 1, 2);
+    }
+  }
+});

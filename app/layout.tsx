@@ -41,11 +41,11 @@ const PORTRAIT_URL = "https://ipfhkjeedqyo2rxr.public.blob.vercel-storage.com/me
 export const metadata: Metadata = {
   metadataBase: new URL(CANONICAL_URL),
   title: {
-    default: "Dev Borah | bitzzdev | bitz.dev",
+    default: "Dev Borah | bitzzdev",
     template: "%s | Dev Borah",
   },
   description:
-    "Official developer portfolio and open-source directory for Dev Borah (legal name Bitupan Borah, bitzzdev, bitz.dev): software developer and open-source creator from Lakhimpur, Assam, India. Creator of DEVos, quickShelf, devSubstrate, devLauncher, bitzdots, and oha.",
+    "Official developer portfolio and open-source directory for Dev Borah (legal name Bitupan Borah, bitzzdev): software developer and open-source creator from Lakhimpur, Assam, India. Creator of DEVos, quickShelf, devSubstrate, devLauncher, bitzdots, and oha.",
   authors: [{ name: "Dev Borah", url: CANONICAL_URL }],
   creator: "Dev Borah",
   publisher: "Dev Borah",
@@ -54,9 +54,9 @@ export const metadata: Metadata = {
     locale: "en_US",
     url: CANONICAL_URL,
     siteName: "Bitz: Dev Borah",
-    title: "Dev Borah | bitzzdev | bitz.dev",
+    title: "Dev Borah | bitzzdev",
     description:
-      "Official website and portfolio of Dev Borah (Bitupan Borah, @bitz.dev, @bitzzdev): software developer and open-source creator based in Assam, India.",
+      "Official website and portfolio of Dev Borah (Bitupan Borah, @bitzzdev): software developer and open-source creator based in Assam, India.",
     firstName: "Dev",
     lastName: "Borah",
     username: "bitzzdev",
@@ -74,9 +74,9 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     site: "@bitzzdev",
     creator: "@bitzzdev",
-    title: "Dev Borah | bitzzdev | bitz.dev",
+    title: "Dev Borah | bitzzdev",
     description:
-      "Official portfolio of Dev Borah (Bitupan Borah, @bitz.dev, @bitzzdev): software developer in Assam, India.",
+      "Official portfolio of Dev Borah (Bitupan Borah, @bitzzdev): software developer in Assam, India.",
     images: [PORTRAIT_URL],
   },
   icons: {

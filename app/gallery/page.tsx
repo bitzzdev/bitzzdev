@@ -13,7 +13,7 @@ export const metadata: Metadata = {
   description: galleryDescription,
   alternates: { canonical: 'https://bitz.is-a.dev/gallery' },
   keywords: [
-    'Dev Borah', 'Bitupan Borah', 'bitz.dev', 'bitzzdev', 'photography',
+    'Dev Borah', 'Bitupan Borah', 'bitzzdev', 'photography',
     'gallery', 'portfolio', 'visual work', 'screenshots', 'diagrams',
   ],
   openGraph: {
@@ -71,7 +71,7 @@ export default async function GalleryPage() {
           datePublished: img.date,
           author: { '@id': 'https://bitz.is-a.dev/#person' },
           copyrightHolder: { '@id': 'https://bitz.is-a.dev/#person' },
-          keywords: ['Dev Borah', 'Bitupan Borah', 'bitz.dev', 'bitzzdev', 'photography', ...(img.tags || [])],
+          keywords: ['Dev Borah', 'Bitupan Borah', 'bitzzdev', 'photography', ...(img.tags || [])],
           caption: `${img.title} — photography by Dev Borah`,
         })),
       {
