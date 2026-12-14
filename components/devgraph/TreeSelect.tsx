@@ -125,7 +125,7 @@ export function TreeSelect({
         let descendantMatched = false;
         let childRows: { item: TreeItem; depth: number; path: string }[] = [];
 
-        if ((item.children?.length ?? 0) > 0) {
+        if (item.children?.length) {
           const recursiveResult = walk(
             item.children,
             depth + 1,
