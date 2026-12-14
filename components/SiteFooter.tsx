@@ -11,6 +11,7 @@ export default function SiteFooter() {
           <Link href="/repos">Repos</Link>
           <Link href="/xeh">XEH</Link>
           <a href="/license" target="_blank" rel="noreferrer">Dev License (DPCL-1.0)</a>
+          <a href="/licensepublic" target="_blank" rel="noreferrer">Dev Public License (DPPL-1)</a>
           <Link href="/gallery">Gallery</Link>
           <Link href="/writings">Writings</Link>
           <a href="https://github.com/bitzzdev" target="_blank" rel="noreferrer">GitHub</a>
