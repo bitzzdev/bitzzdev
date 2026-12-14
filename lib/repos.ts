@@ -208,11 +208,18 @@ interface GithubApiRepo {
   topics?: string[];
 }
 
+// Keep the portfolio identity consistent even when mirror descriptions lag behind.
+function projectDescription(name: string, description: string | null) {
+  return name.toLowerCase() === "bitzzdev"
+    ? "Personal portfolio and open-source directory for Dev Borah (bitzzdev), a software developer from Assam, India."
+    : description ?? "";
+}
+
 function fromGithub(r: GithubApiRepo, account: string): RepoSummary {
   return {
     id: `github:${account}:${r.id}`,
     name: r.name,
-    description: r.description ?? "",
+    description: projectDescription(r.name, r.description),
     webUrl: r.html_url,
     cloneHttp: `https://github.com/${account}/${r.name}.git`,
     cloneSsh: `git@github.com:${account}/${r.name}.git`,
@@ -267,7 +274,7 @@ function fromGitlab(p: GitlabApiProject): RepoSummary {
   return {
     id: `gitlab:${p.id}`,
     name: p.path,
-    description: p.description ?? "",
+    description: projectDescription(p.path, p.description),
     webUrl: p.web_url,
     cloneHttp: p.http_url_to_repo,
     cloneSsh: p.ssh_url_to_repo,
