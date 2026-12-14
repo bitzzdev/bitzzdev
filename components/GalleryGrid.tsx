@@ -1,5 +1,6 @@
 "use client";
 
+import { galleryPath } from "@/lib/gallery-path";
 import Link from 'next/link';
 import { useMemo, useState } from 'react';
 import GalleryImage from '@/components/GalleryImage';
@@ -68,7 +69,7 @@ export default function GalleryGrid({ images, categories }: GalleryGridProps) {
               role="listitem"
             >
               <Link
-                href={`/gallery/${img.filename}`}
+                href={galleryPath(img.filename)}
                 className="gallery-link"
                 aria-label={`View ${img.title}`}
                 prefetch

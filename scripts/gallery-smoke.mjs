@@ -134,6 +134,8 @@ test('the homepage identifies one local profile and links its social accounts', 
 test('robots and the sitemap expose canonical pages and actual image assets', async () => {
   assert.ok((await page('/robots.txt')).includes('https://bitz.is-a.dev/sitemap.xml'));
   const xml = await page('/sitemap.xml');
+  const locations = [...xml.matchAll(/<loc>(.*?)<\/loc>/g)].map((m) => m[1]);
+  assert.equal(new Set(locations).size, locations.length);
   assert.ok(xml.includes('<loc>https://bitz.is-a.dev/</loc>'));
   assert.ok(xml.includes('<loc>https://bitz.is-a.dev/gallery/test-0.jpg</loc>'));
   assert.ok(xml.includes(`<image:loc>${original}</image:loc>`));

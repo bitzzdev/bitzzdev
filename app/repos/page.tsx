@@ -42,6 +42,7 @@ export default async function ReposPage() {
   const topics = allTopics(repos);
   const now = nowMs();
 
+  const canonicalNames = [...new Set(repos.map((repo) => repo.name))];
   const jsonLd = {
     "@context": "https://schema.org",
     "@graph": [
@@ -67,12 +68,12 @@ export default async function ReposPage() {
         "@type": "ItemList",
         "@id": "https://bitz.is-a.dev/repos#list",
         itemListOrder: "https://schema.org/ItemListOrderAscending",
-        numberOfItems: repos.length,
-        itemListElement: repos.map((repo, i) => ({
+        numberOfItems: canonicalNames.length,
+        itemListElement: canonicalNames.map((name, i) => ({
           "@type": "ListItem",
           position: i + 1,
-          url: `https://bitz.is-a.dev/repos/${encodeURIComponent(repo.name)}`,
-          name: repo.name
+          url: `https://bitz.is-a.dev/repos/${encodeURIComponent(name)}`,
+          name
         }))
       }
     ]

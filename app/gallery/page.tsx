@@ -1,3 +1,4 @@
+import { galleryPath } from "@/lib/gallery-path";
 import { Metadata } from 'next';
 import SiteHeader from '@/components/SiteHeader';
 import SiteFooter from '@/components/SiteFooter';
@@ -61,11 +62,11 @@ export default async function GalleryPage() {
         .filter(img => img.indexable !== false)
         .map((img, index) => ({
           '@type': 'ImageObject',
-          '@id': `https://bitz.is-a.dev/gallery/${img.filename}#image`,
+          '@id': `https://bitz.is-a.dev${galleryPath(img.filename)}#image`,
           name: img.title,
           description: img.description || `${img.title} — photography by Dev Borah`,
           contentUrl: dnsUrl(img.url) || `https://bitz.is-a.dev/gallery/${img.filename}`,
-          url: `https://bitz.is-a.dev/gallery/${img.filename}`,
+          url: `https://bitz.is-a.dev${galleryPath(img.filename)}`,
           thumbnailUrl: dnsUrl(img.url) || img.url,
           datePublished: img.date,
           author: { '@id': 'https://bitz.is-a.dev/#person' },

@@ -1,3 +1,4 @@
+import { galleryPath } from "@/lib/gallery-path";
 import { getPublicRepos } from "@/lib/github";
 import { getGalleryImages, getWritingPosts, dnsUrl } from "@/lib/content";
 import Link from "next/link";
@@ -293,8 +294,8 @@ export const metadata: Metadata = {
 
 export default async function Home() {
   const repos = await getPublicRepos();
-  const galleryImages = await getGalleryImages();
-  const writingPosts = await getWritingPosts(true);
+  const galleryImages = (await getGalleryImages()).filter((img) => !img.hidden && !img.filename.startsWith("."));
+  const writingPosts = (await getWritingPosts(true)).filter((post) => !post.hidden && !post.slug.startsWith("."));
   const contributionData = await getContributionGraphData();
 
   return (
@@ -370,7 +371,7 @@ export default async function Home() {
               </div>
               <div className="am-gallery-preview">
                 {galleryImages.slice(0, 4).map((image) => (
-                  <Link key={image.filename} href={`/gallery/${encodeURIComponent(image.filename)}`} className="am-gallery-item">
+                  <Link key={image.filename} href={galleryPath(image.filename)} className="am-gallery-item">
                     <GalleryImage
                       src={dnsUrl(image.url) || `/gallery/${image.filename}`}
                       alt={image.title}

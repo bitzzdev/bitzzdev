@@ -1,3 +1,4 @@
+import { galleryPath } from "@/lib/gallery-path";
 import type { MetadataRoute } from "next";
 import { getAllRepos } from "@/lib/repos";
 import { dnsUrl, getGalleryImages, getWritingPosts } from "@/lib/content";
@@ -24,14 +25,18 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     getAllRepos(), getGalleryImages(), getWritingPosts(true),
   ]);
   if (repos.status === "fulfilled") {
+    const seen = new Set<string>();
     for (const repo of repos.value.repos) {
+      if (seen.has(repo.name)) continue;
+      seen.add(repo.name);
       const url = site + "/repos/" + encodeURIComponent(repo.name);
       entries.push({ url, ...modified(repo.lastActivity), images: [url + "/opengraph-image"] });
     }
   }
   if (images.status === "fulfilled") {
     for (const image of images.value) {
-      const url = site + "/gallery/" + encodeURIComponent(image.filename);
+      if (image.hidden || image.indexable === false || image.filename.startsWith(".")) continue;
+      const url = site + galleryPath(image.filename);
       const source = dnsUrl(image.url);
       const asset = source && URL.canParse(source, site) ? new URL(source, site) : null;
       entries.push({
@@ -43,6 +48,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   }
   if (posts.status === "fulfilled") {
     for (const post of posts.value) {
+      if (post.hidden || post.slug.startsWith(".")) continue;
       entries.push({ url: site + "/writings/" + encodeURIComponent(post.slug), ...modified(post.date) });
     }
   }

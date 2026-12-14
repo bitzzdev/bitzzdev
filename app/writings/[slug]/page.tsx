@@ -21,7 +21,7 @@ export async function generateMetadata({ params }: WritingPostPageProps): Promis
   const { slug } = await params;
   const post = await getWritingPost(slug);
 
-  if (!post || !post.published) {
+  if (!post || !post.published || post.hidden || post.slug.startsWith('.')) {
     return { title: 'Not Found' };
   }
 
@@ -62,7 +62,7 @@ export default async function WritingPostPage({ params }: WritingPostPageProps) 
   const { slug } = await params;
   const post = await getWritingPost(slug);
 
-  if (!post || !post.published) {
+  if (!post || !post.published || post.hidden || post.slug.startsWith('.')) {
     notFound();
   }
 

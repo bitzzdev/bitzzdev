@@ -1,3 +1,4 @@
+import { galleryPath, gallerySlug } from "@/lib/gallery-path";
 import { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import Link from 'next/link';
@@ -12,22 +13,23 @@ interface GalleryImagePageProps {
 }
 
 export async function generateStaticParams() {
-  const images = await getGalleryImages();
-  return images.map((img) => ({ filename: img.filename }));
+  const images = (await getGalleryImages()).filter(img => !img.hidden && !img.filename.startsWith('.'));
+  return images.map((img) => ({ filename: gallerySlug(img.filename) }));
 }
 
 export async function generateMetadata({ params }: GalleryImagePageProps): Promise<Metadata> {
   const { filename } = await params;
-  const images = await getGalleryImages();
-  const image = images.find(img => img.filename === filename) ?? await getGalleryImage(filename);
+  const images = (await getGalleryImages()).filter(img => !img.hidden && !img.filename.startsWith('.'));
+  const image = images.find(img => gallerySlug(img.filename) === filename) ?? await getGalleryImage(filename);
 
-  if (!image) {
+  if (!image || image.hidden || image.filename.startsWith('.')) {
     return { title: 'Not Found' };
   }
 
-  const imageUrl = dnsUrl(image.url) || `https://bitz.is-a.dev/gallery/${filename}`;
+  const imageUrl = dnsUrl(image.url) || `https://bitz.is-a.dev/gallery/${image.filename}`;
 
   return {
+    ...(image.indexable === false ? { robots: { index: false, follow: true } } : {}),
     title: `${image.title} | Gallery`,
     description: image.description || `View ${image.title} in the gallery.`,
     alternates: { canonical: `https://bitz.is-a.dev/gallery/${filename}` },
@@ -50,18 +52,18 @@ export async function generateMetadata({ params }: GalleryImagePageProps): Promi
 
 export default async function GalleryImagePage({ params }: GalleryImagePageProps) {
   const { filename } = await params;
-  const images = await getGalleryImages();
-  const image = images.find(img => img.filename === filename) ?? await getGalleryImage(filename);
+  const images = (await getGalleryImages()).filter(img => !img.hidden && !img.filename.startsWith('.'));
+  const image = images.find(img => gallerySlug(img.filename) === filename) ?? await getGalleryImage(filename);
 
-  if (!image) {
+  if (!image || image.hidden || image.filename.startsWith('.')) {
     notFound();
   }
 
-  const currentIndex = images.findIndex(img => img.filename === filename);
+  const currentIndex = images.findIndex(img => gallerySlug(img.filename) === filename);
   const prevImage = currentIndex > 0 ? images[currentIndex - 1] : null;
   const nextImage = currentIndex < images.length - 1 ? images[currentIndex + 1] : null;
 
-  const imageUrl = dnsUrl(image.url) || `https://bitz.is-a.dev/gallery/${filename}`;
+  const imageUrl = dnsUrl(image.url) || `https://bitz.is-a.dev/gallery/${image.filename}`;
 
   const jsonLd = {
     '@context': 'https://schema.org',
@@ -102,12 +104,12 @@ export default async function GalleryImagePage({ params }: GalleryImagePageProps
               </Link>
               <div className="gallery-pager">
                 {prevImage && (
-                  <Link href={`/gallery/${prevImage.filename}`} className="gallery-prev" aria-label={`Previous: ${prevImage.title}`} prefetch>
+                  <Link href={galleryPath(prevImage.filename)} className="gallery-prev" aria-label={`Previous: ${prevImage.title}`} prefetch>
                     ← Prev
                   </Link>
                 )}
                 {nextImage && (
-                  <Link href={`/gallery/${nextImage.filename}`} className="gallery-next" aria-label={`Next: ${nextImage.title}`} prefetch>
+                  <Link href={galleryPath(nextImage.filename)} className="gallery-next" aria-label={`Next: ${nextImage.title}`} prefetch>
                     Next →
                   </Link>
                 )}
