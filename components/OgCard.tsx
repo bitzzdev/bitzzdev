@@ -73,7 +73,7 @@ export async function renderCard(path: string, title: string, subtitle: string, 
           <div style={{ display: "flex", gap: 26, fontSize: 21 }}>
             {repo.language && <div style={{ display: "flex", color: green }}>{repo.language}</div>}
             <div>{repo.stars + " stars"}</div><div>{repo.forks + " forks"}</div>
-            <div>{\`Branch ${clip(repo.defaultBranch, 26)}\`}</div>
+            <div>{"Branch " + clip(repo.defaultBranch, 26)}</div>
             <div style={{ display: "flex", color: muted }}>{repo.source === "github" ? "GitHub" : "GitLab"}</div>
           </div>
           {repo.topics.length > 0 && <div style={{ display: "flex", fontSize: 17, color: muted }}>{clip(repo.topics.slice(0, 6).join(" / "), 92)}</div>}
