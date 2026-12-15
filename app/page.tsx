@@ -1,3 +1,4 @@
+import { shareImage, sections } from "@/lib/share";
 import { galleryPath } from "@/lib/gallery-path";
 import { getPublicRepos } from "@/lib/github";
 import { getGalleryImages, getWritingPosts, dnsUrl } from "@/lib/content";
@@ -261,6 +262,7 @@ export const metadata: Metadata = {
     canonical: "https://bitz.is-a.dev",
   },
   openGraph: {
+    images: shareImage("/", sections["home"][0]),
     type: "profile",
     locale: "en_US",
     url: "https://bitz.is-a.dev",
@@ -271,22 +273,14 @@ export const metadata: Metadata = {
     lastName: "Borah",
     username: "bitzzdev",
     gender: "male",
-    images: [
-      {
-        url: "https://ipfhkjeedqyo2rxr.public.blob.vercel-storage.com/me.jpg",
-        width: 1215,
-        height: 1295,
-        alt: "Dev Borah (Bitupan Borah), Software Developer",
-      },
-    ],
   },
   twitter: {
+    images: shareImage("/", sections["home"][0]),
     card: "summary_large_image",
     site: "@bitzzdev",
     creator: "@bitzzdev",
     title: homeTitle,
     description: homeDescription,
-    images: ["https://ipfhkjeedqyo2rxr.public.blob.vercel-storage.com/me.jpg"],
   },
 };
 

@@ -1,3 +1,4 @@
+import { shareImage, sections } from "@/lib/share";
 import CopyrightYear from "@/components/CopyrightYear";
 import { Metadata } from "next";
 import SiteHeader from "@/components/SiteHeader";
@@ -13,6 +14,7 @@ export const metadata: Metadata = {
     canonical: "https://bitz.is-a.dev/license",
   },
   openGraph: {
+    images: shareImage("/license", sections["license"][0]),
     type: "website",
     url: "https://bitz.is-a.dev/license",
     siteName: "Bitz: Dev Borah",
@@ -21,6 +23,7 @@ export const metadata: Metadata = {
       "DPCL-1.0 grants individuals worldwide, non-exclusive, royalty-free permission for personal and non-commercial use. Commercial Use requires a separate written commercial license.",
   },
   twitter: {
+    images: shareImage("/license", sections["license"][0]),
     card: "summary_large_image",
     title: "Dev Personal & Commercial License (DPCL-1.0)",
     description:

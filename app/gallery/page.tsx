@@ -1,3 +1,4 @@
+import { shareImage, sections } from "@/lib/share";
 import { galleryPath } from "@/lib/gallery-path";
 import { Metadata } from 'next';
 import SiteHeader from '@/components/SiteHeader';
@@ -17,25 +18,18 @@ export const metadata: Metadata = {
     'gallery', 'portfolio', 'visual work', 'screenshots', 'diagrams',
   ],
   openGraph: {
+    images: shareImage("/gallery", sections["gallery"][0]),
     type: 'website',
     url: 'https://bitz.is-a.dev/gallery',
     siteName: 'Bitz: Dev Borah',
     title: 'Gallery | Dev Borah',
     description: galleryDescription,
-    images: [
-      {
-        url: 'https://devdns.vercel.app/public/images/nature1.jpg',
-        width: 1200,
-        height: 800,
-        alt: 'Dev Borah gallery — photography and visual work',
-      },
-    ],
   },
   twitter: {
+    images: shareImage("/gallery", sections["gallery"][0]),
     card: 'summary_large_image',
     title: 'Gallery | Dev Borah',
     description: galleryDescription,
-    images: ['https://devdns.vercel.app/public/images/nature1.jpg'],
   },
 };
 

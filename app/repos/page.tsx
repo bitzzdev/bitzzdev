@@ -1,3 +1,4 @@
+import { shareImage, sections } from "@/lib/share";
 import type { Metadata } from "next";
 import { getAllRepos, allTopics, nowMs, GITHUB_ACCOUNTS, GITHUB_USER } from "@/lib/repos";
 import ReposExplorer from "@/components/ReposExplorer";
@@ -13,27 +14,20 @@ export const metadata: Metadata = {
     "Every public open-source repository by Dev Borah (bitzzdev), mirrored on GitHub and GitLab: name, description, tags, languages, and full in-browser code browsing.",
   alternates: { canonical: "https://bitz.is-a.dev/repos" },
   openGraph: {
+    images: shareImage("/repos", sections["repos"][0]),
     type: "website",
     url: "https://bitz.is-a.dev/repos",
     siteName: "Bitz: Dev Borah",
     title: "Public repositories | Dev Borah",
     description:
       "Browse every public repository by Dev Borah (bitzzdev): filter by tags, read the README, and explore the code in your browser.",
-    images: [
-      {
-        url: "https://bitz.is-a.dev/favicon.png",
-        width: 512,
-        height: 512,
-        alt: "Dev Borah repositories — open source projects and code",
-      },
-    ],
   },
   twitter: {
+    images: shareImage("/repos", sections["repos"][0]),
     card: "summary_large_image",
     title: "Public repositories | Dev Borah",
     description:
       "Browse every public repository by Dev Borah (bitzzdev): filter by tags, read the README, and explore the code in your browser.",
-    images: ["https://bitz.is-a.dev/favicon.png"],
   },
 };
 

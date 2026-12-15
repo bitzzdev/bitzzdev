@@ -1,3 +1,4 @@
+import { shareImage } from "@/lib/share";
 import { galleryPath, gallerySlug } from "@/lib/gallery-path";
 import { Metadata } from 'next';
 import { notFound } from 'next/navigation';
@@ -26,7 +27,6 @@ export async function generateMetadata({ params }: GalleryImagePageProps): Promi
     return { title: 'Not Found' };
   }
 
-  const imageUrl = dnsUrl(image.url) || `https://bitz.is-a.dev/gallery/${image.filename}`;
 
   return {
     ...(image.indexable === false ? { robots: { index: false, follow: true } } : {}),
@@ -34,18 +34,18 @@ export async function generateMetadata({ params }: GalleryImagePageProps): Promi
     description: image.description || `View ${image.title} in the gallery.`,
     alternates: { canonical: `https://bitz.is-a.dev/gallery/${filename}` },
     openGraph: {
+      images: shareImage(galleryPath(image.filename), image.title),
       type: 'website',
       url: `https://bitz.is-a.dev/gallery/${filename}`,
       siteName: 'Bitz: Dev Borah',
       title: image.title,
       description: image.description || `View ${image.title} in the gallery.`,
-      images: [imageUrl],
     },
     twitter: {
+      images: shareImage(galleryPath(image.filename), image.title),
       card: 'summary_large_image',
       title: image.title,
       description: image.description || `View ${image.title} in the gallery.`,
-      images: [imageUrl],
     },
   };
 }

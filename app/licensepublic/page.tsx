@@ -1,3 +1,4 @@
+import { shareImage, sections } from "@/lib/share";
 import CopyrightYear from "@/components/CopyrightYear";
 import { Metadata } from "next";
 import SiteHeader from "@/components/SiteHeader";
@@ -13,6 +14,7 @@ export const metadata: Metadata = {
     canonical: "https://bitz.is-a.dev/licensepublic",
   },
   openGraph: {
+    images: shareImage("/licensepublic", sections["licensepublic"][0]),
     type: "website",
     url: "https://bitz.is-a.dev/licensepublic",
     siteName: "Bitz: Dev Borah",
@@ -21,6 +23,7 @@ export const metadata: Metadata = {
       "DPPL-1.0 grants credit-free private use. Public/forked changes require visible credit; public repositories need a README contribution credit. Commercial Use requires a separate paid license.",
   },
   twitter: {
+    images: shareImage("/licensepublic", sections["licensepublic"][0]),
     card: "summary_large_image",
     title: "Dev Personal Public License (DPPL-1.0)",
     description:

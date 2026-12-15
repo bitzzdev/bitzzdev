@@ -169,3 +169,9 @@ For contract inquiries, open-source collaboration, or consulting:
 - YouTube: [youtube.com/@bitzzzdev](https://www.youtube.com/@bitzzzdev)
 - Email: bitzzdev@gmail.com
 - ORCID: [orcid.org/0009-0004-2013-2999](https://orcid.org/0009-0004-2013-2999)
+
+### Link previews
+
+Each public page gets its own 1200 × 630 Open Graph and X card. Repository tabs and gallery filters share their canonical page’s card.
+
+GitHub Actions renders the cards for the pages in the sitemap and the About page. It checks the metadata, PNG dimensions and uniqueness, then uploads the images and `manifest.json` as the `link-previews-<commit>` artifact. To generate the same artifact locally, set `DNS_ENV=preview` and `DNS_DEPLOYMENT_URL=https://devdns.vercel.app`, then run `npm run build` followed by `npm run previews`.

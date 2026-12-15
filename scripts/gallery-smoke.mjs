@@ -19,9 +19,14 @@ const images = [original, external].map((url, index) => ({
   url,
 }));
 
+const posts = ['first-note', 'second-note'].map(slug => ({
+  slug, title: 'Same title', category: 'Engineering', date: '2026-01-01',
+  published: true, tags: [], content: 'Example post.',
+}));
+
 const fixture = createServer((req, res) => {
   res.setHeader('Content-Type', 'application/json');
-  res.end(JSON.stringify(req.url === '/gallery.json' ? { images } : { writings: [] }));
+  res.end(JSON.stringify(req.url === '/gallery.json' ? { images } : { posts }));
 });
 let next;
 
@@ -153,4 +158,19 @@ test('the shared footer and license notices show the current year', async () => 
       assert.equal(html.split(`Copyright (c) <span>${year}</span>`).length - 1, 2);
     }
   }
+});
+
+test('same-title articles get distinct previews and unknown pages cannot render cards', async () => {
+  const hashes = new Set();
+  for (const { slug } of posts) {
+    const html = await page('/writings/' + slug);
+    const path = '/share/writings/' + slug;
+    assert.ok(html.includes('https://bitz.is-a.dev' + path));
+    const response = await fetch(site + path);
+    assert.equal(response.status, 200);
+    assert.equal(response.headers.get('content-type'), 'image/png');
+    hashes.add(Buffer.from(await response.arrayBuffer()).toString('base64'));
+  }
+  assert.equal(hashes.size, 2);
+  assert.equal((await fetch(site + '/share/writings/missing')).status, 404);
 });

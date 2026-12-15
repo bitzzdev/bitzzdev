@@ -1,3 +1,4 @@
+import { shareImage, sections } from "@/lib/share";
 import { Metadata } from 'next';
 import Link from 'next/link';
 import SiteHeader from '@/components/SiteHeader';
@@ -13,6 +14,7 @@ export const metadata: Metadata = {
     canonical: 'https://bitz.is-a.dev/about',
   },
   openGraph: {
+    images: shareImage("/about", sections["about"][0]),
     type: 'profile',
     locale: 'en_US',
     url: 'https://bitz.is-a.dev/about',
@@ -23,22 +25,14 @@ export const metadata: Metadata = {
     lastName: 'Borah',
     username: 'bitzzdev',
     gender: 'male',
-    images: [
-      {
-        url: 'https://ipfhkjeedqyo2rxr.public.blob.vercel-storage.com/me.jpg',
-        width: 1215,
-        height: 1295,
-        alt: 'Dev Borah (Bitupan Borah), Software Developer',
-      },
-    ],
   },
   twitter: {
+    images: shareImage("/about", sections["about"][0]),
     card: 'summary_large_image',
     site: '@bitzzdev',
     creator: '@bitzzdev',
     title: 'About Dev Borah | Software Developer & Open-Source Creator',
     description: 'Dev Borah (Bitupan Borah) is a software developer and open-source creator from Lakhimpur, Assam, India.',
-    images: ['https://ipfhkjeedqyo2rxr.public.blob.vercel-storage.com/me.jpg'],
   },
 };
 

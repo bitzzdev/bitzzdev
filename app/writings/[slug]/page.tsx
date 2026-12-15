@@ -1,3 +1,4 @@
+import { shareImage } from "@/lib/share";
 import { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import Link from 'next/link';
@@ -25,29 +26,28 @@ export async function generateMetadata({ params }: WritingPostPageProps): Promis
     return { title: 'Not Found' };
   }
 
-  const ogImage = post.image || `https://bitz.is-a.dev/favicon.png`;
 
   return {
     title: `${post.title} | Writings`,
-    description: post.description || post.title,
+    description: post.description || `Read "${post.title}" in Dev Borah’s engineering notebook.`,
     alternates: { canonical: `https://bitz.is-a.dev/writings/${slug}` },
     openGraph: {
+      images: shareImage(`/writings/${encodeURIComponent(slug)}`, post.title),
       type: 'article',
       url: `https://bitz.is-a.dev/writings/${slug}`,
       siteName: 'Bitz: Dev Borah',
       title: post.title,
-      description: post.description || post.title,
+      description: post.description || `Read "${post.title}" in Dev Borah’s engineering notebook.`,
       publishedTime: post.date,
       authors: ['Dev Borah'],
       section: post.category,
       tags: post.tags,
-      images: [ogImage],
     },
     twitter: {
+      images: shareImage(`/writings/${encodeURIComponent(slug)}`, post.title),
       card: 'summary_large_image',
       title: post.title,
-      description: post.description || post.title,
-      images: [ogImage],
+      description: post.description || `Read "${post.title}" in Dev Borah’s engineering notebook.`,
     },
     other: {
       'article:published_time': post.date,

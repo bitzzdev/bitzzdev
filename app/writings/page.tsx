@@ -1,3 +1,4 @@
+import { shareImage, sections } from "@/lib/share";
 import { Metadata } from 'next';
 import Link from 'next/link';
 import SiteHeader from '@/components/SiteHeader';
@@ -10,25 +11,18 @@ export const metadata: Metadata = {
   description: 'Technical writings, project postmortems, engineering notes, and thoughts on software development.',
   alternates: { canonical: 'https://bitz.is-a.dev/writings' },
   openGraph: {
+    images: shareImage("/writings", sections["writings"][0]),
     type: 'website',
     url: 'https://bitz.is-a.dev/writings',
     siteName: 'Bitz: Dev Borah',
     title: 'Writings | Dev Borah',
     description: 'Technical writings, project postmortems, engineering notes, and thoughts on software development.',
-    images: [
-      {
-        url: 'https://bitz.is-a.dev/favicon.png',
-        width: 512,
-        height: 512,
-        alt: 'Dev Borah writings — technical articles and engineering notes',
-      },
-    ],
   },
   twitter: {
+    images: shareImage("/writings", sections["writings"][0]),
     card: 'summary_large_image',
     title: 'Writings | Dev Borah',
     description: 'Technical writings, project postmortems, engineering notes, and thoughts on software development.',
-    images: ['https://bitz.is-a.dev/favicon.png'],
   },
 }
 

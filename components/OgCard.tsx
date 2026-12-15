@@ -1,70 +1,50 @@
-const BASE = "#0b0b0b";
-const FG = "#e8e6df";
-const DIM = "#8a867c";
-const ACCENT = "#c9a227";
+import { ImageResponse } from "next/og";
+import { createHash } from "node:crypto";
 
-export default function OgCard({ title, subtitle, footer }: { title: string; subtitle?: string; footer: string }) {
-  return (
-    <div
-      style={{
-        width: "100%",
-        height: "100%",
-        display: "flex",
-        flexDirection: "column",
-        justifyContent: "space-between",
-        background: BASE,
-        padding: "56px 64px",
-        fontFamily: "sans-serif",
-      }}
-    >
-      <div style={{ display: "flex", alignItems: "center", gap: 16 }}>
-        <div
-          style={{
-            width: 18,
-            height: 18,
-            borderRadius: 9,
-            background: ACCENT,
-          }}
-        />
-        <div style={{ color: DIM, fontSize: 26, letterSpacing: 2, textTransform: "uppercase" }}>
-          bitz.is-a.dev
+function clip(text: string, limit: number) {
+  const chars = Array.from(text.trim());
+  return chars.length <= limit ? text : chars.slice(0, limit - 1).join("") + "…";
+}
+
+// The URL seeds a repeatable skyline, even for two posts with the same title.
+export function renderCard(path: string, title: string, subtitle: string, section: string) {
+  const seed = createHash("sha256").update(path).digest();
+  const accent = ["#63e6ac", "#ffb365", "#a8a2ff", "#74d7ff", "#ff879b"][seed[0] % 5];
+  const muted = "#b4b4bf";
+  return new ImageResponse(
+    <div style={{
+      display: "flex", flexDirection: "column", justifyContent: "space-between",
+      width: "100%", height: "100%", padding: "55px 64px", background: "#101014",
+      color: "#f7f7fa", fontFamily: "sans-serif",
+    }}>
+      <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", fontSize: 26 }}>
+        <div style={{ display: "flex", alignItems: "center", fontWeight: 700 }}>
+          <div style={{ width: 20, height: 20, background: accent, marginRight: 16 }} />
+          bitzzdev
         </div>
+        <div style={{ color: accent, letterSpacing: 4, textTransform: "uppercase", fontSize: 21 }}>{section}</div>
       </div>
-      <div style={{ display: "flex", flexDirection: "column", gap: 18 }}>
-        <div
-          style={{
-            color: FG,
-            fontSize: title.length > 32 ? 72 : 92,
-            fontWeight: 700,
-            lineHeight: 1.05,
-            letterSpacing: -2,
-            maxWidth: 1080,
-            overflow: "hidden",
-            textOverflow: "ellipsis",
-          }}
-        >
-          {title}
-        </div>
-        {subtitle ? (
-          <div style={{ color: DIM, fontSize: 28, lineHeight: 1.35, maxWidth: 1000 }}>
-            {subtitle}
+      <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between" }}>
+        <div style={{ display: "flex", flexDirection: "column", width: 720 }}>
+          <div style={{ fontWeight: 700, fontSize: title.length > 28 ? 50 : title.length > 14 ? 68 : 86,
+            letterSpacing: -2, lineHeight: 1.06, wordBreak: "break-word", lineClamp: 3 }}>
+            {clip(title, 69)}
           </div>
-        ) : null}
+          <div style={{ color: muted, fontSize: 28, lineHeight: 1.3, marginTop: 24, lineClamp: 2 }}>
+            {clip(subtitle, 80)}
+          </div>
+        </div>
+        <div style={{ display: "flex", alignItems: "center", gap: 6 }}>
+          {Array.from(seed.slice(1, 23), (byte, i) => (
+            <div key={i} style={{ width: 8, height: 18 + byte, background: accent, opacity: 0.36 + byte / 400 }} />
+          ))}
+        </div>
       </div>
-      <div
-        style={{
-          display: "flex",
-          alignItems: "center",
-          justifyContent: "space-between",
-          borderTop: `2px solid ${ACCENT}`,
-          paddingTop: 28,
-          color: FG,
-          fontSize: 24,
-        }}
-      >
-        <div>Dev Borah (bitzzdev)</div>
-        <div style={{ color: DIM, fontSize: 22 }}>{footer}</div>
+      <div style={{ display: "flex", justifyContent: "space-between", borderTop: "1px solid #42424b", paddingTop: 28, fontSize: 23 }}>
+        <div>Dev Borah</div>
+        <div style={{ color: muted }}>{clip("bitz.is-a.dev" + path, 58)}</div>
       </div>
-    </div>
+    </div>,
+    { width: 1200, height: 630, headers: { "Cache-Control": "public, max-age=300, s-maxage=3600" } },
   );
 }

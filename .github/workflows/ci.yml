@@ -10,6 +10,7 @@ on:
       - ascii
       - preview
       - dev
+      - pre-prod
       - dns
   pull_request:
     branches:
@@ -34,8 +35,20 @@ jobs:
         run: npm run typecheck
       - name: Lint
         run: npm run lint
-      - name: Build
-        run: npm run build
+      - name: Build and render public link previews
+        env:
+          DNS_ENV: preview
+          DNS_DEPLOYMENT_URL: https://devdns.vercel.app
+        run: |
+          npm run build
+          npm run previews
+      - name: Save link preview cards and manifest
+        uses: actions/upload-artifact@v4
+        with:
+          name: link-previews-${{ github.sha }}
+          path: link-previews/
+          if-no-files-found: error
+          retention-days: 14
       - name: Build and check gallery rendering
         run: node --test scripts/gallery-smoke.mjs
 

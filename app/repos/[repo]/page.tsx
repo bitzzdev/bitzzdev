@@ -1,3 +1,4 @@
+import { shareImage } from "@/lib/share";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -63,25 +64,18 @@ export async function generateMetadata({ params }: PageParams): Promise<Metadata
     description,
     alternates: { canonical: `https://bitz.is-a.dev/repos/${name}` },
     openGraph: {
+      images: shareImage(`/repos/${name}`, name),
       type: "website",
       url: `https://bitz.is-a.dev/repos/${name}`,
       siteName: "Bitz: Dev Borah",
       title: `${name} | Dev Borah`,
       description,
-      images: [
-        {
-          url: "https://bitz.is-a.dev/favicon.png",
-          width: 512,
-          height: 512,
-          alt: `${name} repository by Dev Borah`,
-        },
-      ],
     },
     twitter: {
+      images: shareImage(`/repos/${name}`, name),
       card: "summary_large_image",
       title: `${name} | Dev Borah`,
       description,
-      images: ["https://bitz.is-a.dev/favicon.png"],
     },
   };
 }

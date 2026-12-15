@@ -1,3 +1,4 @@
+import { shareImage, sections } from "@/lib/share";
 import type { Metadata } from "next";
 import Link from "next/link";
 import SiteHeader from "@/components/SiteHeader";
@@ -19,6 +20,7 @@ export const metadata: Metadata = {
     "XEH (XEHhq) is an independent open-source engineering organization building Linux tools, developer utilities, frontend systems, and practical software. Meet the team: Dev Borah (founder and lead developer), Biswajit Tanti (product lead and developer), and Abhilasha Ray (marketing head). Products: DEVdots and XEHkit.",
   alternates: { canonical: "https://bitz.is-a.dev/xeh" },
   openGraph: {
+    images: shareImage("/xeh", sections["xeh"][0]),
     type: "website",
     url: "https://bitz.is-a.dev/xeh",
     siteName: "Bitz: Dev Borah",
@@ -27,6 +29,7 @@ export const metadata: Metadata = {
       "Linux tools, developer utilities, frontend systems, and practical software, built in the open. Team, products, focus areas, and engineering philosophy.",
   },
   twitter: {
+    images: shareImage("/xeh", sections["xeh"][0]),
     card: "summary_large_image",
     title: "XEH (XEHhq) | Independent open-source engineering organization",
     description:
