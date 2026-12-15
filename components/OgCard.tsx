@@ -35,17 +35,17 @@ export async function renderCard(path: string, title: string, subtitle: string, 
       color: "#f6f6fa", fontFamily: "Paper Mono",
     }}>
       <div style={{ display: "flex", justifyContent: "space-between", fontSize: 21, color: muted }}>
-        <div>bitzzdev</div><div style={{ color: green }}>/{section.toUpperCase()}</div>
+        <div>bitzzdev</div><div style={{ display: "flex", color: green }}>/{section.toUpperCase()}</div>
       </div>
       <div style={{ display: "flex", gap: 32, alignItems: "center" }}>
         {/* ImageResponse renders an embedded JPEG through Satori. */}
         {/* eslint-disable-next-line @next/next/no-img-element */}
         {photo && <img src={photo} alt="Dev Borah" width={158} height={158} style={{ objectFit: "cover", border: "1px solid " + border }} />}
         <div style={{ display: "flex", flexDirection: "column", gap: 12, flex: 1 }}>
-          <div style={{ fontSize: title.length > 30 ? 40 : 62, lineHeight: 1.1, wordBreak: "break-word", lineClamp: 2 }}>
+          <div style={{ display: "flex", fontSize: title.length > 30 ? 40 : 62, lineHeight: 1.1, wordBreak: "break-word", lineClamp: 2 }}>
             {clip(title, 76)}
           </div>
-          <div style={{ fontSize: 22, color: muted, lineHeight: 1.3, lineClamp: repo ? 3 : 2 }}>
+          <div style={{ display: "flex", fontSize: 22, color: muted, lineHeight: 1.3, lineClamp: repo ? 3 : 2 }}>
             {clip(subtitle, repo ? 200 : 125)}
           </div>
         </div>
@@ -53,8 +53,8 @@ export async function renderCard(path: string, title: string, subtitle: string, 
       {activity && (
         <div style={{ display: "flex", flexDirection: "column", gap: 12, padding: 18, border: "1px solid " + border }}>
           <div style={{ display: "flex", justifyContent: "space-between", fontSize: 17 }}>
-            <div>{total.toLocaleString("en-US")} contributions · {activity.archived ? "Snapshot" : "Past year"}</div>
-            <div style={{ color: muted }}>{days[0]?.date} — {days.at(-1)?.date}</div>
+            <div>{total.toLocaleString("en-US") + " contributions · " + (activity.archived ? "Snapshot" : "Past year")}</div>
+            <div style={{ display: "flex", color: muted }}>{days[0]?.date + " — " + days.at(-1)?.date}</div>
           </div>
           <div style={{ display: "flex", gap: 5 }}>
             {weeks.map((week, index) => (
@@ -71,10 +71,10 @@ export async function renderCard(path: string, title: string, subtitle: string, 
       {repo && (
         <div style={{ display: "flex", flexDirection: "column", gap: 16, padding: 22, border: "1px solid " + border }}>
           <div style={{ display: "flex", gap: 26, fontSize: 21 }}>
-            {repo.language && <div style={{ color: green }}>{repo.language}</div>}
-            <div>{repo.stars} stars</div><div>{repo.forks} forks</div>
-            <div>Branch {clip(repo.defaultBranch, 26)}</div>
-            <div style={{ color: muted }}>{repo.source === "github" ? "GitHub" : "GitLab"}</div>
+            {repo.language && <div style={{ display: "flex", color: green }}>{repo.language}</div>}
+            <div>{repo.stars + " stars"}</div><div>{repo.forks + " forks"}</div>
+            <div>{\`Branch ${clip(repo.defaultBranch, 26)}\`}</div>
+            <div style={{ display: "flex", color: muted }}>{repo.source === "github" ? "GitHub" : "GitLab"}</div>
           </div>
           {repo.topics.length > 0 && <div style={{ display: "flex", fontSize: 17, color: muted }}>{clip(repo.topics.slice(0, 6).join(" / "), 92)}</div>}
         </div>
