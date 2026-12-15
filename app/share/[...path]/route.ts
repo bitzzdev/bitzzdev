@@ -1,6 +1,7 @@
 import { renderCard } from "@/components/OgCard";
 import { getGalleryImages, getWritingPost } from "@/lib/content";
 import { gallerySlug } from "@/lib/gallery-path";
+import { getContributionGraphData } from "@/lib/contributions";
 import { sections } from "@/lib/share";
 
 export async function GET(_request: Request, { params }: { params: Promise<{ path: string[] }> }) {
@@ -8,7 +9,8 @@ export async function GET(_request: Request, { params }: { params: Promise<{ pat
   const [section, slug] = path;
   if (path.length === 1 && section !== "repos" && Object.hasOwn(sections, section)) {
     const [title, subtitle, label] = sections[section as keyof typeof sections];
-    return renderCard(section === "home" ? "/" : "/" + section, title, subtitle, label);
+    const activity = section === "home" || section === "about" ? await getContributionGraphData() : undefined;
+    return renderCard(section === "home" ? "/" : "/" + section, title, subtitle, label, { activity });
   }
 
   if (path.length === 2 && !slug.startsWith(".") && !slug.includes("/")) {
